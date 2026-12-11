@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Furniture Agreements</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1d2330;--muted:#667085;--line:#e2e5ea;--nav:#141a26;--acc:#1f5eff;--ok:#127a3e;--warn:#a15c00;--bad:#b42318;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}
+#app{display:flex;min-height:100vh}
+#nav{width:240px;background:var(--nav);color:#fff;padding:16px 12px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+#nav .brand{font-weight:700;margin:4px 8px 16px}
+#nav a{display:block;color:#d7dbe4;text-decoration:none;padding:8px 10px;border-radius:8px;margin:1px 0}
+#nav a.active,#nav a:hover{background:#26304a;color:#fff}
+#nav .me{margin-top:16px;border-top:1px solid #2b3550;padding:12px 8px 0;font-size:13px;color:#aab}
+main{flex:1;min-width:0;padding:20px}
+#top{display:none}
+@media (max-width:900px){
+  #app{display:block}
+  #nav{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .2s}
+  #nav.open{transform:none}
+  #top{display:flex;align-items:center;gap:10px;background:var(--nav);color:#fff;padding:10px 14px;position:sticky;top:0;z-index:40}
+  #top button{background:none;border:1px solid #445;color:#fff;border-radius:6px;padding:4px 10px;font-size:18px}
+  main{padding:14px}
+}
+h1{font-size:22px;margin:0 0 14px}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:12px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.stat .n{font-size:24px;font-weight:700}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #c9ced6;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:80px}
+input[type=checkbox],input[type=radio]{width:auto}
+.btn{display:inline-block;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none}
+.btn.o{background:#fff;color:var(--acc)}.btn.d{background:var(--bad);border-color:var(--bad)}.btn.g{background:var(--ok);border-color:var(--ok)}
+.btn.s{padding:4px 9px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.right{margin-left:auto}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#fafbfc;font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600;background:#eef0f3;color:#344}
+.b-pending_signature,.b-unverified,.b-partial{background:#fff3d6;color:var(--warn)}
+.b-signed,.b-verified,.b-paid,.b-valid{background:#dcf5e6;color:var(--ok)}
+.b-completed{background:#dbe6ff;color:#1a3fa8}.b-cancelled,.b-rejected,.b-overdue{background:#fde2df;color:var(--bad)}
+.alert{padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:14px}
+.a-info{background:#e8f0ff}.a-warn{background:#fff3d6}.a-bad{background:#fde2df}.a-ok{background:#dcf5e6}
+code{font-size:12px;word-break:break-all}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.thumb{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;font-size:12px}
+.thumb img{width:100%;height:110px;object-fit:contain;background:#f6f6f6;display:block;margin-bottom:4px}
+.sigbox{position:relative;border:1px solid #c9ced6;border-radius:8px;background:#fff;height:240px;touch-action:none}
+.sigbox canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.sigbox .line{position:absolute;left:8%;right:8%;bottom:46px;border-top:1px dashed #b5bac3;pointer-events:none}
+video{width:100%;max-height:60vh;background:#111;border-radius:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:12px}
+.modal>div{background:#fff;border-radius:12px;padding:14px;max-width:900px;width:100%;max-height:95vh;overflow:auto}
+#toast{position:fixed;right:16px;bottom:16px;z-index:200;max-width:420px}
+#toast div{background:#1d2330;color:#fff;padding:10px 14px;border-radius:8px;margin-top:8px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#toast div.err{background:var(--bad)}
+.pre{white-space:pre-wrap;word-break:break-word}
+.center{text-align:center}
+.login{max-width:420px;margin:8vh auto}
+</style>
+</head>
+<body>
+<div id="top"><button id="menu-btn" aria-label="Menu">☰</button><strong>Agreements</strong></div>
+<div id="app"><nav id="nav"></nav><main id="view"><p>Loading…</p></main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* =====================================================================
+   Furniture Agreement Management System — single-file edition.
+   Data is stored in this browser's IndexedDB (permanent until the browser
+   data is cleared). Use Backup regularly. No server is involved.
+   ===================================================================== */
+
+// ---------- small helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const raw = s => ({ __raw: String(s) });
+function esc(v) {
+  if (v == null || v === false) return '';
+  if (v.__raw !== undefined) return v.__raw;
+  if (Array.isArray(v)) return v.map(esc).join('');
+  return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function html(strs, ...vals) { let o = ''; strs.forEach((s, i) => { o += s; if (i < vals.length) o += esc(vals[i]); }); return raw(o); }
+function toast(msg, err) { const d = document.createElement('div'); d.textContent = msg; if (err) d.className = 'err'; $('#toast').appendChild(d); setTimeout(() => d.remove(), err ? 7000 : 4000); }
+const today = () => new Date().toISOString().slice(0, 10);
+const nowIso = () => new Date().toISOString();
+const fmtDT = s => s ? new Date(s).toLocaleString() : '—';
+const label = s => String(s || '').replace(/_/g, ' ');
+const badge = s => html`<span class="badge b-${s}">${label(s)}</span>`;
+function hex(buf) { return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join(''); }
+async function sha256(data) {
+  if (data instanceof Blob) data = await data.arrayBuffer();
+  if (typeof data === 'string') data = new TextEncoder().encode(data);
+  return hex(await crypto.subtle.digest('SHA-256', data));
+}
+function randomHex(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return hex(a); }
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+function openBlob(blob) { const u = URL.createObjectURL(blob); window.open(u, '_blank'); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+
+// ---------- money (integer cents; mirrors the server PaymentCalculator) ----------
+function toCents(v) {
+  if (v == null || v === '') return 0;
+  const s = String(v).replace(/[,\s]/g, '');
+  const m = /^(-?)(\d*)(?:\.(\d{0,2})\d*)?$/.exec(s);
+  if (!m || (m[2] === '' && (m[3] || '') === '')) throw new Error('Invalid money amount: ' + v);
+  const c = parseInt(m[2] || '0', 10) * 100 + parseInt(((m[3] || '') + '00').slice(0, 2), 10);
+  return m[1] === '-' ? -c : c;
+}
+function money(c) { const neg = c < 0; c = Math.abs(c); return (neg ? '-' : '') + Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + String(c % 100).padStart(2, '0'); }
+function parseDate(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return null; const d = { y: +m[1], m: +m[2], d: +m[3] }; const t = new Date(Date.UTC(d.y, d.m - 1, d.d)); return t.getUTCMonth() === d.m - 1 ? d : null; }
+const iso = (y, m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+function addPeriods(start, freq, n) {
+  if (freq === 'weekly') { const dt = new Date(Date.UTC(start.y, start.m - 1, start.d + 7 * n)); return iso(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate()); }
+  const total = (start.m - 1) + n, y = start.y + Math.floor(total / 12), m = (total % 12) + 1;
+  return iso(y, m, Math.min(start.d, new Date(Date.UTC(y, m, 0)).getUTCDate()));
+}
+function calculate(items, p) {
+  if (!items.length) throw new Error('Add at least one furniture item.');
+  let total = 0;
+  const lines = items.map((it, i) => {
+    const q = parseInt(it.quantity, 10);
+    if (!(q >= 1)) throw new Error('Quantity must be at least 1 (item ' + (i + 1) + ').');
+    const u = toCents(it.unitPrice);
+    if (u < 0) throw new Error('Unit price cannot be negative.');
+    total += q * u;
+    return { name: it.name, description: it.description || '', quantity: q, unitCents: u, lineCents: q * u };
+  });
+  if (total <= 0) throw new Error('The total must be greater than zero.');
+  const ad = parseDate(p.date); if (!ad) throw new Error('Invalid agreement date.');
+  if (p.paymentType === 'full') return { lines, total, deposit: total, schedule: [{ seq: 0, label: 'Full payment', due: p.date, dueCents: total, paidCents: 0, status: 'pending' }] };
+  if (p.paymentType !== 'installment') throw new Error('Choose a payment type.');
+  const dep = toCents(p.deposit), n = parseInt(p.count, 10);
+  if (dep < 0 || dep >= total) throw new Error('The deposit must be zero or more and less than the total.');
+  if (!(n >= 1 && n <= 120)) throw new Error('Number of installments must be 1–120.');
+  if (!['weekly', 'monthly'].includes(p.frequency)) throw new Error('Choose weekly or monthly.');
+  const first = parseDate(p.firstDue); if (!first) throw new Error('Enter the first installment due date.');
+  if (p.firstDue < p.date) throw new Error('The first installment cannot be before the agreement date.');
+  const rem = total - dep, base = Math.floor(rem / n), r = rem - base * n, schedule = [];
+  if (dep > 0) schedule.push({ seq: 0, label: 'Initial deposit', due: p.date, dueCents: dep, paidCents: 0, status: 'pending' });
+  for (let k = 1; k <= n; k++) schedule.push({ seq: k, label: `Installment ${k} of ${n}`, due: addPeriods(first, p.frequency, k - 1), dueCents: base + (k === n ? r : 0), paidCents: 0, status: 'pending' });
+  return { lines, total, deposit: dep, schedule };
+}
+function allocate(schedule, amount) {
+  let left = amount;
+  for (const s of schedule) {
+    const open = s.dueCents - s.paidCents;
+    if (open > 0 && left > 0) { const t = Math.min(open, left); s.paidCents += t; left -= t; }
+    s.status = s.paidCents >= s.dueCents ? 'paid' : s.paidCents > 0 ? 'partial' : 'pending';
+  }
+  return left;
+}
+const isOverdue = s => s.status !== 'paid' && s.due < today();
+
+// ---------- IndexedDB ----------
+const STORES = ['agreements', 'files', 'docs', 'payments', 'ocr', 'audit', 'versions', 'verifylog', 'users', 'settings'];
+const DB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('furniture-agreements', 1);
+      r.onupgradeneeded = () => { for (const s of STORES) r.result.createObjectStore(s, { keyPath: 'id', autoIncrement: s !== 'settings' }); };
+      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+};
+const reqP = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+/** Runs fn inside ONE IndexedDB transaction: all writes succeed together or none do. */
+function tx(stores, mode, fn) {
+  return new Promise((resolve, reject) => {
+    const t = DB.db.transaction(stores, mode), os = {};
+    for (const s of [].concat(stores)) os[s] = t.objectStore(s);
+    let result;
+    Promise.resolve().then(() => fn(os, t)).then(r => { result = r; }, e => { try { t.abort(); } catch (_) {} reject(e); });
+    t.oncomplete = () => resolve(result);
+    t.onerror = () => reject(t.error);
+    t.onabort = () => reject(t.error || new Error('Transaction aborted'));
+  });
+}
+const getAll = s => tx(s, 'readonly', os => reqP(os[s].getAll()));
+const getOne = (s, id) => tx(s, 'readonly', os => reqP(os[s].get(id)));
+
+// ---------- session, users, roles ----------
+let ME = null;
+const ROLES = ['admin', 'manager', 'agent', 'viewer'];
+const ABILITY = {
+  'manage-users': ['admin'], 'manage-settings': ['admin'], 'manage-backups': ['admin'], 'delete-agreement': ['admin'],
+  'create-agreement': ['admin', 'manager', 'agent'], 'sign-agreement': ['admin', 'manager', 'agent'], 'upload-evidence': ['admin', 'manager', 'agent'],
+  'cancel-agreement': ['admin', 'manager'], 'verify-identity': ['admin', 'manager'], 'correct-ocr': ['admin', 'manager'],
+  'record-payment': ['admin', 'manager'], 'view-reports': ['admin', 'manager'],
+};
+const can = a => !!ME && ME.active && (ABILITY[a] || ROLES).includes(ME.role);
+function need(a) { if (!can(a)) throw new Error('Your role (' + (ME && ME.role) + ') is not allowed to do this.'); }
+async function hashPin(pin, salt) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 150000 }, key, 256));
+}
+async function audit(action, agreementId, details) {
+  await tx('audit', 'readwrite', os => reqP(os.audit.add({ at: nowIso(), user: ME ? ME.name : 'public', userId: ME ? ME.id : null, action, agreementId: agreementId || null, details: details || null })));
+}
+
+// ---------- settings ----------
+const DEFAULT_TERMS = [
+  '1. The Seller agrees to sell and the Buyer agrees to buy the furniture listed in this agreement at the stated prices.',
+  '2. Ownership of the furniture passes to the Buyer only after the full purchase price has been paid, unless otherwise agreed in writing.',
+  '3. For installment purchases, the Buyer shall pay each installment on or before its due date as shown in the payment schedule.',
+  '4. The Seller shall deliver the furniture in the condition described. The Buyer shall inspect the furniture on delivery and report defects within 7 days.',
+  '5. Deposits are non-refundable except where the Seller fails to deliver as agreed.',
+  '6. Any amendment to this agreement must be in writing and signed by both parties.',
+  '7. This agreement is governed by the laws of the jurisdiction in which it is signed.'].join('\n');
+async function settings() {
+  return (await getOne('settings', 'company')) || { id: 'company', companyName: 'My Furniture Company', legalName: '', phone: '', email: '', address: '', location: '', currency: 'ETB', terms: DEFAULT_TERMS, witnessRequired: false, logo: null, ocrLang: 'eng' };
+}
+
+// ---------- files ----------
+async function fileRecord(blob, kind, agreementId, meta = {}, name = '') {
+  return { kind, agreementId: agreementId || null, mime: blob.type || 'application/octet-stream', name, size: blob.size, sha256: await sha256(blob), blob, created: nowIso(), meta };
+}
+const ALLOWED_UPLOAD = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+async function validateUpload(file, maxMb = 15) {
+  if (!file) return;
+  if (file.size > maxMb * 1048576) throw new Error(file.name + ' is larger than ' + maxMb + ' MB.');
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const isJpg = head[0] === 0xFF && head[1] === 0xD8, isPng = head[0] === 0x89 && head[1] === 0x50,
+    isWebp = head[8] === 0x57 && head[9] === 0x45, isPdf = head[0] === 0x25 && head[1] === 0x50 && head[2] === 0x44 && head[3] === 0x46;
+  if (!(isJpg || isPng || isWebp || isPdf)) throw new Error(file.name + ' is not a JPG, PNG, WebP or PDF file (content checked).');
+}
+const fileUrlCache = new Map();
+function blobUrl(rec) { if (!fileUrlCache.has(rec.id)) fileUrlCache.set(rec.id, URL.createObjectURL(rec.blob)); return fileUrlCache.get(rec.id); }
+
+// ---------- image helpers ----------
+async function blobToCanvas(blob, maxDim = 2400) {
+  const bmp = await createImageBitmap(blob);
+  const r = Math.min(1, maxDim / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * r); c.height = Math.round(bmp.height * r);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+  return c;
+}
+const canvasBlob = (c, type = 'image/jpeg', q = 0.9) => new Promise(r => c.toBlob(r, type, q));
+async function canvasJpeg(c, q = 0.9) { return { bytes: new Uint8Array(await (await canvasBlob(c, 'image/jpeg', q)).arrayBuffer()), w: c.width, h: c.height }; }
+function enhance(c) { // greyscale + auto-levels for readability
+  const x = c.getContext('2d'), img = x.getImageData(0, 0, c.width, c.height), d = img.data, hist = new Uint32Array(256), n = d.length / 4;
+  for (let i = 0; i < d.length; i += 4) { const g = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0; d[i] = d[i + 1] = d[i + 2] = g; hist[g]++; }
+  let lo = 0, hi = 255, acc = 0;
+  for (; lo < 255; lo++) { acc += hist[lo]; if (acc > n * 0.01) break; }
+  acc = 0; for (; hi > 0; hi--) { acc += hist[hi]; if (acc > n * 0.01) break; }
+  const range = Math.max(hi - lo, 1);
+  for (let i = 0; i < d.length; i += 4) { const v = Math.max(0, Math.min(255, (d[i] - lo) * 255 / range)); d[i] = d[i + 1] = d[i + 2] = v; }
+  x.putImageData(img, 0, 0); return c;
+}
+function rotate(c, deg) {
+  const o = document.createElement('canvas'); const q = deg % 180 !== 0; o.width = q ? c.height : c.width; o.height = q ? c.width : c.height;
+  const x = o.getContext('2d'); x.translate(o.width / 2, o.height / 2); x.rotate(deg * Math.PI / 180); x.drawImage(c, -c.width / 2, -c.height / 2); return o;
+}
+
+// ---------- QR code encoder (byte mode, error correction M, versions 1-40) ----------
+const QR = (() => {
+  const ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28];
+  const BLK = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49];
+  const rawMods = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const na = Math.floor(v / 7) + 2; r -= (25 * na - 10) * na - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = v => Math.floor(rawMods(v) / 8) - ECC[v] * BLK[v];
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 0xFF; };
+  function divisor(deg) { const r = new Array(deg).fill(0); r[deg - 1] = 1; let root = 1; for (let i = 0; i < deg; i++) { for (let j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+  function remainder(data, div) { const r = div.map(() => 0); for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; }
+  function alignPos(v) { if (v === 1) return []; const n = Math.floor(v / 7) + 2, step = v === 32 ? 26 : Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2, r = [6]; for (let p = v * 4 + 10; r.length < n; p -= step) r.splice(1, 0, p); return r; }
+  const bit = (x, i) => ((x >>> i) & 1) !== 0;
+  function encode(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let v = 1; for (; v <= 40; v++) { if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= dataCw(v) * 8) break; }
+    if (v > 40) throw new Error('Text too long for a QR code');
+    const bb = []; const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bb.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+    const cap = dataCw(v) * 8; put(0, Math.min(4, cap - bb.length)); put(0, (8 - bb.length % 8) % 8);
+    for (let pad = 0xEC; bb.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    const data = []; for (let i = 0; i < bb.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bb[i + j]; data.push(b); }
+    // error correction + interleave
+    const nb = BLK[v], ecl = ECC[v], rawCw = Math.floor(rawMods(v) / 8), nShort = nb - rawCw % nb, shortLen = Math.floor(rawCw / nb), div = divisor(ecl), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const dat = data.slice(k, k + shortLen - ecl + (i < nShort ? 0 : 1)); k += dat.length; const e = remainder(dat, div); if (i < nShort) dat.push(0); blocks.push(dat.concat(e)); }
+    const all = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - ecl || j >= nShort) all.push(b[i]); });
+    // matrix
+    const size = v * 4 + 17, M = [], F = [];
+    for (let y = 0; y < size; y++) { M.push(new Array(size).fill(false)); F.push(new Array(size).fill(false)); }
+    const setF = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+    for (let i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) setF(x, y, d !== 2 && d !== 4); } };
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    const ap = alignPos(v), na = ap.length;
+    for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(ap[i] + dx, ap[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+    const format = mask => { const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412;
+      for (let i = 0; i <= 5; i++) setF(8, i, bit(b, i)); setF(8, 7, bit(b, 6)); setF(8, 8, bit(b, 7)); setF(7, 8, bit(b, 8)); for (let i = 9; i < 15; i++) setF(14 - i, 8, bit(b, i));
+      for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, bit(b, i)); for (let i = 8; i < 15; i++) setF(8, size - 15 + i, bit(b, i)); setF(8, size - 8, true); };
+    format(0);
+    if (v >= 7) { let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (v << 12) | r; for (let i = 0; i < 18; i++) { const a = size - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bit(b, i)); setF(c, a, bit(b, i)); } }
+    // codewords (zig-zag)
+    let i = 0;
+    for (let right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) { const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert; if (!F[y][x] && i < all.length * 8) { M[y][x] = bit(all[i >>> 3], 7 - (i & 7)); i++; } } }
+    const maskFn = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+    const apply = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && maskFn[m](x, y)) M[y][x] = !M[y][x]; };
+    const penalty = () => { let p = 0, dark = 0;
+      for (let y = 0; y < size; y++) { let run = 1; for (let x = 1; x < size; x++) { if (M[y][x] === M[y][x - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
+      for (let x = 0; x < size; x++) { let run = 1; for (let y = 1; y < size; y++) { if (M[y][x] === M[y - 1][x]) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (M[y][x]) dark++;
+      return p + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10; };
+    let best = 0, bestP = Infinity;
+    for (let m = 0; m < 8; m++) { apply(m); format(m); const p = penalty(); if (p < bestP) { bestP = p; best = m; } apply(m); }
+    apply(best); format(best);
+    return { size, get: (x, y) => M[y][x], version: v };
+  }
+  function canvas(text, scale = 6, border = 4) {
+    const q = encode(text), c = document.createElement('canvas'); c.width = c.height = (q.size + border * 2) * scale;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000';
+    for (let yy = 0; yy < q.size; yy++) for (let xx = 0; xx < q.size; xx++) if (q.get(xx, yy)) x.fillRect((xx + border) * scale, (yy + border) * scale, scale, scale);
+    return c;
+  }
+  return { encode, canvas };
+})();
+const verifyUrl = a => location.href.split('#')[0] + '#/verify/' + a.token;
+
+// ---------- minimal PDF writer (text, lines, rectangles, JPEG images) ----------
+class Pdf {
+  constructor() { this.pages = []; this.imgs = []; this.W = 595.28; this.H = 841.89; }
+  page() { this.cur = { ops: [], imgs: new Set() }; this.pages.push(this.cur); return this; }
+  static enc(s) { let o = ''; for (const ch of String(s)) { let c = ch.codePointAt(0); if (c === 8211 || c === 8212) c = 45; else if (c === 8216 || c === 8217) c = 39; else if (c === 8220 || c === 8221) c = 34; else if (c === 8226) c = 149; else if (c === 8230) c = 133; else if (c > 255 || (c < 32 && c !== 9)) c = 63; const x = String.fromCharCode(c); o += (x === '(' || x === ')' || x === '\\') ? '\\' + x : x; } return o; }
+  static width(s, size, bold) { let w = 0; for (const ch of String(s)) { if (' ijlrtf.,;:!|\'I'.includes(ch)) w += 0.3; else if ('mwMW@'.includes(ch)) w += 0.86; else if (/[A-Z]/.test(ch)) w += 0.69; else if (/[0-9]/.test(ch)) w += 0.556; else w += 0.53; } return w * size * (bold ? 1.06 : 1); }
+  static wrap(text, size, maxW, bold) { const out = []; for (const para of String(text).split('\n')) { let line = ''; for (const word of para.split(/\s+/)) { const t = line ? line + ' ' + word : word; if (Pdf.width(t, size, bold) > maxW && line) { out.push(line); line = word; } else line = t; } out.push(line); } return out; }
+  text(x, y, s, o = {}) { const size = o.size || 10; const c = o.color ? o.color + ' rg ' : ''; this.cur.ops.push(`${c}BT /${o.bold ? 'F2' : 'F1'} ${size} Tf ${x.toFixed(2)} ${(this.H - y).toFixed(2)} Td (${Pdf.enc(s)}) Tj ET${c ? ' 0 g' : ''}`); }
+  textRight(xr, y, s, o = {}) { this.text(xr - Pdf.width(s, o.size || 10, o.bold), y, s, o); }
+  line(x1, y1, x2, y2, w = 0.5, gray = 0) { this.cur.ops.push(`${gray} G ${w} w ${x1.toFixed(2)} ${(this.H - y1).toFixed(2)} m ${x2.toFixed(2)} ${(this.H - y2).toFixed(2)} l S 0 G`); }
+  rect(x, y, w, h, gray = 0) { this.cur.ops.push(`${gray} g ${x.toFixed(3)} ${(this.H - y - h).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)} re f 0 g`); }
+  image(img, x, y, w, h) { let i = this.imgs.indexOf(img); if (i < 0) { this.imgs.push(img); i = this.imgs.length - 1; } this.cur.imgs.add(i); this.cur.ops.push(`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${(this.H - y - h).toFixed(2)} cm /Im${i} Do Q`); }
+  qr(text, x, y, size) { const q = QR.encode(text), m = size / (q.size + 2); this.rect(x, y, size, size, 1); for (let yy = 0; yy < q.size; yy++) for (let xx = 0; xx < q.size; xx++) if (q.get(xx, yy)) this.rect(x + (xx + 1) * m, y + (yy + 1) * m, m + 0.02, m + 0.02, 0); }
+  build(title) {
+    const parts = [], offs = []; let len = 0;
+    const B = s => { const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; };
+    const push = a => { parts.push(a); len += a.length; };
+    const nImg = this.imgs.length, firstPage = 5 + nImg, total = 4 + nImg + this.pages.length * 2 + 1;
+    const obj = (n, body) => { offs[n] = len; if (typeof body === 'string') push(B(`${n} 0 obj\n${body}\nendobj\n`)); else { push(B(`${n} 0 obj\n`)); body.forEach(push); push(B('\nendobj\n')); } };
+    push(B('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'));
+    obj(1, `<< /Type /Catalog /Pages 2 0 R >>`);
+    obj(2, `<< /Type /Pages /Count ${this.pages.length} /Kids [${this.pages.map((_, i) => (firstPage + i * 2) + ' 0 R').join(' ')}] >>`);
+    obj(3, `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`);
+    obj(4, `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`);
+    this.imgs.forEach((im, i) => obj(5 + i, [B(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`), im.bytes, B('\nendstream')]));
+    this.pages.forEach((p, i) => {
+      const n = firstPage + i * 2, content = B(p.ops.join('\n'));
+      const xo = [...p.imgs].map(k => `/Im${k} ${5 + k} 0 R`).join(' ');
+      obj(n, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> ${xo ? '/XObject << ' + xo + ' >>' : ''} >> /Contents ${n + 1} 0 R >>`);
+      obj(n + 1, [B(`<< /Length ${content.length} >>\nstream\n`), content, B('\nendstream')]);
+    });
+    obj(total, `<< /Title (${Pdf.enc(title || '')}) /Producer (Furniture Agreement System) >>`);
+    const xref = len;
+    let x = `xref\n0 ${total + 1}\n0000000000 65535 f \n`; for (let n = 1; n <= total; n++) x += String(offs[n]).padStart(10, '0') + ' 00000 n \n';
+    push(B(x + `trailer\n<< /Size ${total + 1} /Root 1 0 R /Info ${total} 0 R >>\nstartxref\n${xref}\n%%EOF\n`));
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+}
+
+/** Builds the printable agreement PDF. signed=true embeds the captured signatures. */
+async function agreementPdf(a, signed) {
+  const co = await settings(), files = await getAll('files');
+  const pdf = new Pdf(); pdf.page();
+  const L = 45, R = pdf.W - 45, W = R - L; let y = 50;
+  const footer = () => { pdf.text(L, pdf.H - 25, `${a.number} · ${signed ? 'Signed copy' : 'UNSIGNED ORIGINAL'} · Verify: scan the QR code`, { size: 7, color: '0.4 0.4 0.4' }); };
+  const ensure = h => { if (y + h > pdf.H - 50) { footer(); pdf.page(); y = 50; } };
+  const heading = t => { ensure(30); y += 10; pdf.text(L, y, t.toUpperCase(), { size: 10, bold: true }); y += 4; pdf.line(L, y, R, y, 0.6, 0.5); y += 14; };
+  const para = (t, size = 9.5, bold = false) => { for (const ln of Pdf.wrap(t, size, W, bold)) { ensure(size + 4); pdf.text(L, y, ln, { size, bold }); y += size + 3.5; } };
+  if (co.logo) { try { const c = await blobToCanvas(await (await fetch(co.logo)).blob(), 600); const img = await canvasJpeg(c, 0.92); const h = 42, w = Math.min(160, h * c.width / c.height); pdf.image(img, L, y - 10, w, h); y += 42; } catch (_) {} }
+  pdf.text(L, y, co.legalName || co.companyName, { size: 13, bold: true }); y += 14;
+  for (const ln of Pdf.wrap([co.address, co.phone && 'Tel ' + co.phone, co.email].filter(Boolean).join(' · '), 8.5, W - 110)) { pdf.text(L, y, ln, { size: 8.5, color: '0.3 0.3 0.3' }); y += 11; }
+  pdf.qr(verifyUrl(a), R - 85, 38, 85); pdf.text(R - 70, 133, 'Scan to verify', { size: 7, color: '0.4 0.4 0.4' });
+  y = Math.max(y + 10, 150);
+  pdf.text(L, y, 'Furniture Purchase Agreement', { size: 17, bold: true }); y += 20;
+  pdf.text(L, y, 'Agreement No.: ' + a.number, { size: 10, bold: true }); pdf.textRight(R, y, `Date: ${a.date}   Place: ${a.location}`, { size: 10 }); y += 8;
+  if (!signed) { y += 12; pdf.text(L, y, 'UNSIGNED ORIGINAL - not valid until signed by all parties', { size: 9, bold: true, color: '0.7 0 0' }); y += 4; }
+  heading('Parties');
+  const col = (x, title, lines) => { let yy = y; pdf.text(x, yy, title, { size: 10, bold: true }); yy += 13; for (const l of lines) for (const w of Pdf.wrap(l, 9.5, W / 2 - 10)) { pdf.text(x, yy, w, { size: 9.5 }); yy += 12.5; } return yy; };
+  const s = a.seller, b = a.buyer;
+  y = Math.max(col(L, 'Seller', [s.fullName, s.companyName, s.address, 'Tel: ' + s.phone, 'ID No.: ' + s.idNumber].filter(Boolean)),
+    col(L + W / 2, 'Buyer', [b.fullName, b.address, 'Tel: ' + b.phone, (b.idType === 'passport' ? 'Passport' : 'ID') + ' No.: ' + b.idNumber])) + 4;
+  heading('Furniture');
+  const cx = [L, L + 22, R - 190, R - 115, R];
+  const row = (cells, bold, gray) => { const desc = Pdf.wrap(cells[1], 9, cx[2] - cx[1] - 8, bold); const h = desc.length * 12 + 6; ensure(h); if (gray) pdf.rect(L, y - 10, W, h, 0.93);
+    pdf.text(cx[0] + 3, y, cells[0], { size: 9, bold }); desc.forEach((d, i) => pdf.text(cx[1], y + i * 12, d, { size: 9, bold }));
+    pdf.textRight(cx[3] - 40, y, cells[2], { size: 9, bold }); pdf.textRight(cx[4] - 100, y, cells[3], { size: 9, bold }); pdf.textRight(cx[4] - 3, y, cells[4], { size: 9, bold });
+    y += h; pdf.line(L, y - 10, R, y - 10, 0.3, 0.7); };
+  row(['#', 'Item and description', 'Qty', 'Unit price', 'Total'], true, true);
+  a.items.forEach((it, i) => row([String(i + 1), it.name + (it.description ? ' - ' + it.description : ''), String(it.quantity), money(it.unitCents), money(it.lineCents)]));
+  ensure(16); pdf.textRight(R - 100, y, `Total price (${co.currency})`, { size: 10, bold: true }); pdf.textRight(R - 3, y, money(a.totalCents), { size: 10, bold: true }); y += 8;
+  heading('Price and payment conditions');
+  if (a.paymentType === 'full') para(`The Buyer pays the full price of ${co.currency} ${money(a.totalCents)} on ${a.date}.`);
+  else {
+    para(`Installment purchase. Initial deposit ${co.currency} ${money(a.depositCents)}; the remaining ${co.currency} ${money(a.totalCents - a.depositCents)} is payable in ${a.count} ${a.frequency} installments as follows:`);
+    y += 4; for (const sc of a.schedule) { ensure(14); pdf.text(L + 10, y, sc.label, { size: 9 }); pdf.text(L + 200, y, sc.due, { size: 9 }); pdf.textRight(L + 380, y, money(sc.dueCents), { size: 9 }); y += 13; }
+  }
+  heading('Terms and conditions'); para(a.terms, 9);
+  if (a.witnesses.length) { heading('Witness'); a.witnesses.forEach(w => para([w.fullName, w.idNumber && 'ID ' + w.idNumber, w.phone && 'Tel ' + w.phone, w.address].filter(Boolean).join(' · '))); }
+  heading('Signatures'); para(`Signed at ${a.location}. By signing, each party confirms they have read and agree to this agreement.`, 8.5);
+  const roles = [['seller', 'Seller', s.fullName], ['buyer', 'Buyer', b.fullName]];
+  if (a.witnesses.length || co.witnessRequired) roles.push(['witness', 'Witness', (a.witnesses[0] || {}).fullName || '']);
+  ensure(110); y += 6; const cw = W / roles.length;
+  for (const [i, [role, lab, name]] of roles.entries()) {
+    const x = L + i * cw, sig = signed && a.signatures.find(z => z.role === role);
+    if (sig) { const f = files.find(z => z.id === sig.fileId); if (f) { const c = await blobToCanvas(f.blob, 800); const img = await canvasJpeg(c, 0.9); const h = 55, w = Math.min(cw - 20, h * c.width / c.height); pdf.image(img, x + 4, y, w, h); } }
+    pdf.line(x + 4, y + 60, x + cw - 14, y + 60, 0.7);
+    pdf.text(x + 4, y + 74, lab + ': ' + (sig ? sig.name : name), { size: 9, bold: true });
+    pdf.text(x + 4, y + 87, 'Date: ' + (sig ? new Date(sig.signedAt).toLocaleString() : '____________________'), { size: 8 });
+  }
+  y += 100;
+  if (signed) { para('Electronically signed. Signature image fingerprints (SHA-256): ' + a.signatures.map(z => z.role + ' ' + z.hash.slice(0, 16) + '...').join('; ') + '. The fingerprint of this PDF is recorded and can be checked on the verification page.', 7.5); }
+  footer();
+  return pdf.build(a.number);
+}
+async function scanPdf(canvases, title) {
+  const pdf = new Pdf();
+  for (const c of canvases) { pdf.page(); const img = await canvasJpeg(c, 0.88); const m = 20, r = Math.min((pdf.W - 2 * m) / c.width, (pdf.H - 2 * m) / c.height); const w = c.width * r, h = c.height * r; pdf.image(img, (pdf.W - w) / 2, (pdf.H - h) / 2, w, h); }
+  return pdf.build(title);
+}
+
+// ---------- OCR (Tesseract.js, loaded on demand) + field parser ----------
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src + ' (internet connection needed for OCR).')); document.head.appendChild(s); }); }
+async function runOcr(blob) {
+  if (!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  const lang = (await settings()).ocrLang || 'eng';
+  const c = enhance(await blobToCanvas(blob, 2400));
+  const r = await window.Tesseract.recognize(c, lang);
+  return { text: r.data.text || '', confidence: r.data.confidence, lang };
+}
+const OcrParser = (() => {
+  const NAME = '(?:full\\s*name|name|surname|given\\s*names?|first\\s*name|holder|buyer|seller|customer)';
+  const ID = '(?:id\\s*(?:no|number|#)?|identification\\s*(?:no|number)?|national\\s*id|passport\\s*(?:no|number)?|document\\s*(?:no|number)|card\\s*(?:no|number)|fan|fin)';
+  const title = s => s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, m => m.toUpperCase());
+  const cleanName = v => { v = v.replace(/\s+/g, ' ').replace(/^[\s:.\-]+|[\s:.\-]+$/g, ''); return /^\p{L}[\p{L}'-]*(?:\s+\p{L}[\p{L}'-]*){1,4}$/u.test(v) && v.length >= 4 && v.length <= 80 ? title(v) : null; };
+  const normId = r => { const id = r.trim().replace(/[\s\-/]+/g, '').toUpperCase(); return /^[A-Z0-9]{5,20}$/.test(id) && (id.match(/\d/g) || []).length >= 4 ? id : null; };
+  const ymd = (y, m, d) => { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? iso(y, m, d) : null; };
+  const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  function mrzCheck(f) { const w = [7, 3, 1]; let s = 0; [...f].forEach((ch, i) => { const v = /\d/.test(ch) ? +ch : ch === '<' ? 0 : ch.charCodeAt(0) - 55; s += v * w[i % 3]; }); return s % 10; }
+  function parse(text) {
+    const lines = text.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
+    let names = [], ids = [], dates = [], mrz = null;
+    lines.forEach((l, i) => {
+      let m = new RegExp('^' + NAME + '\\s*[:\\-.]?\\s*(.+)$', 'iu').exec(l), c;
+      if (m && (c = cleanName(m[1]))) names.push(c);
+      else if (new RegExp('^' + NAME + '\\s*[:\\-.]?$', 'iu').test(l) && lines[i + 1] && (c = cleanName(lines[i + 1]))) names.push(c);
+      m = new RegExp(ID + '\\s*[:\\-.#]?\\s*([A-Z0-9][A-Z0-9 \\-/]{4,24})', 'iu').exec(l);
+      if (m && (c = normId(m[1]))) ids.push(c);
+      else if (new RegExp('^' + ID + '\\s*[:\\-.#]?$', 'iu').test(l) && lines[i + 1] && (c = normId(lines[i + 1]))) ids.push(c);
+    });
+    if (!ids.length) lines.forEach(l => (l.toUpperCase().match(/\b(?=[A-Z0-9]*\d{6})[A-Z0-9]{6,20}\b/g) || []).forEach(t => ids.push(t)));
+    for (const x of text.matchAll(/\b((?:19|20)\d{2})[\-/.](\d{1,2})[\-/.](\d{1,2})\b/g)) dates.push(ymd(+x[1], +x[2], +x[3]));
+    for (const x of text.matchAll(/\b(\d{1,2})[\-/.](\d{1,2})[\-/.]((?:19|20)\d{2})\b/g)) dates.push(ymd(+x[3], +x[2], +x[1]));
+    for (const x of text.matchAll(/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+((?:19|20)\d{2})\b/gi)) dates.push(ymd(+x[3], MON[x[2].toLowerCase()], +x[1]));
+    const cl = lines.map(l => l.replace(/\s+/g, '').toUpperCase());
+    cl.forEach((l1, i) => {
+      if (mrz || !/^P[A-Z<][A-Z<]{3}[A-Z<]{30,39}$/.test(l1) || !cl[i + 1]) return;
+      const m = /^([A-Z0-9<]{9})(\d)([A-Z<]{3})(\d{6})(\d)([MF<])(\d{6})(\d)/.exec(cl[i + 1]); if (!m) return;
+      const [sur, giv = ''] = l1.slice(5).split('<<');
+      const yy = +m[4].slice(0, 2), cur = new Date().getFullYear() % 100;
+      mrz = { surname: title(sur.replace(/</g, ' ').trim()), givenNames: title(giv.replace(/</g, ' ').replace(/\s+/g, ' ').trim()), documentNumber: m[1].replace(/<+$/, ''), checkDigitOk: mrzCheck(m[1]) === +m[2], nationality: m[3].replace(/</g, ''), dateOfBirth: ymd((yy > cur ? 1900 : 2000) + yy, +m[4].slice(2, 4), +m[4].slice(4, 6)) };
+      names.unshift((mrz.givenNames + ' ' + mrz.surname).trim()); ids.unshift(mrz.documentNumber);
+    });
+    const uniq = a => [...new Set(a.filter(Boolean))];
+    return { fullNames: uniq(names), idNumbers: uniq(ids), dates: uniq(dates), mrz };
+  }
+  return { parse };
+})();
+
+// ---------- agreement persistence ----------
+const PROTECTED = ['number', 'token', 'seller', 'buyer', 'items', 'paymentType', 'depositCents', 'count', 'frequency', 'firstDue', 'date', 'location', 'terms', 'witnesses', 'totalCents', 'originalHash', 'signedHash', 'signatures'];
+function assertMutable(old, next) {
+  if (!old || !old.lockedAt) return;
+  const sched = a => JSON.stringify(a.schedule.map(s => [s.seq, s.due, s.dueCents]));
+  for (const k of PROTECTED) if (JSON.stringify(old[k]) !== JSON.stringify(next[k])) throw new Error(`Agreement ${old.number} is signed and locked; "${k}" cannot change.`);
+  if (sched(old) !== sched(next)) throw new Error(`Agreement ${old.number} is signed and locked; the schedule cannot change.`);
+}
+function snapshot(a) { const c = JSON.parse(JSON.stringify(a)); delete c.token; return c; }
+async function saveAgreement(a, extraWrites, event) {
+  const old = a.id ? await getOne('agreements', a.id) : null;
+  assertMutable(old, a);
+  const snap = event ? snapshot(a) : null, snapHash = snap ? await sha256(JSON.stringify(snap)) : null;
+  return tx(STORES.filter(s => s !== 'settings'), 'readwrite', async os => {
+    const id = await reqP(os.agreements.put(a)); a.id = id;
+    if (extraWrites) await extraWrites(os, a);
+    if (event) await reqP(os.versions.add({ agreementId: id, version: a.version, event, at: nowIso(), by: ME && ME.name, snapshot: snap, hash: snapHash }));
+    return a;
+  });
+}
+function readForm(form) {
+  const v = n => (form.elements[n] ? form.elements[n].value.trim() : '');
+  const items = $$('.item-row', form).map(r => ({ name: $('[data-f=name]', r).value.trim(), description: $('[data-f=desc]', r).value.trim(), quantity: $('[data-f=qty]', r).value, unitPrice: $('[data-f=price]', r).value }));
+  const witnesses = $$('.wit-row', form).map(r => ({ fullName: $('[data-f=wname]', r).value.trim(), phone: $('[data-f=wphone]', r).value.trim(), idNumber: $('[data-f=wid]', r).value.trim(), address: $('[data-f=waddr]', r).value.trim() })).filter(w => w.fullName);
+  return {
+    seller: { fullName: v('s_name'), companyName: v('s_company'), phone: v('s_phone'), address: v('s_addr'), idNumber: v('s_id') },
+    buyer: { fullName: v('b_name'), phone: v('b_phone'), address: v('b_addr'), idNumber: v('b_id'), idType: v('b_idtype') },
+    items, witnesses, paymentType: form.elements.ptype.value, deposit: v('deposit'), count: v('count'), frequency: v('frequency'), firstDue: v('first_due'),
+    date: v('date'), location: v('location'), terms: form.elements.terms.value.trim(), notes: form.elements.notes.value.trim(),
+  };
+}
+function validateParties(d) {
+  const req = [['Seller full name', d.seller.fullName], ['Seller phone', d.seller.phone], ['Seller address', d.seller.address], ['Seller ID number', d.seller.idNumber],
+    ['Buyer full name', d.buyer.fullName], ['Buyer phone', d.buyer.phone], ['Buyer address', d.buyer.address], ['Buyer ID/passport number', d.buyer.idNumber], ['Location', d.location], ['Terms', d.terms]];
+  const miss = req.filter(r => !r[1]).map(r => r[0]); if (miss.length) throw new Error('Required: ' + miss.join(', '));
+  for (const p of [d.seller.phone, d.buyer.phone]) if (!/^[0-9+()\-\s]{6,50}$/.test(p)) throw new Error('Phone numbers may contain only digits, spaces and + ( ) -');
+  d.items.forEach((it, i) => { if (!it.name) throw new Error('Furniture name is required (item ' + (i + 1) + ').'); });
+}
+
+// ---------- router & layout ----------
+const NAV = [['dashboard', 'Dashboard', null], ['new', 'Create Agreement', 'create-agreement'], ['agreements', 'All Agreements', null], ['scanner', 'Document Scanner', 'upload-evidence'],
+  ['ids', 'Identity Documents', null], ['signatures', 'Signatures', null], ['payments', 'Payments', null], ['evidence', 'Evidence Archive', null], ['reports', 'Reports', 'view-reports'],
+  ['users', 'Users', 'manage-users'], ['settings', 'Settings', 'manage-settings'], ['backup', 'Backup', 'manage-backups']];
+function renderNav(route) {
+  $('#nav').innerHTML = esc(html`<div class="brand">📄 Agreement System</div>
+    ${NAV.filter(n => !n[2] || can(n[2])).map(n => html`<a href="#/${n[0]}" class="${route === n[0] ? 'active' : ''}">${n[1]}</a>`)}
+    <div class="me">${ME.name}<br><span style="text-transform:capitalize">${ME.role}</span><br><button class="btn s o" id="logout" style="margin-top:8px">Sign out</button></div>`);
+  $('#logout').onclick = () => { sessionStorage.removeItem('fams-user'); ME = null; location.hash = '#/dashboard'; route_(); };
+}
+const view = () => $('#view');
+function render(x) { view().innerHTML = esc(x); window.scrollTo(0, 0); }
+let stopCamera = () => {};
+let routeGen = 0, routeDone = 0;
+async function route_() {
+  const g = ++routeGen;
+  try { await routeInner(); } finally {
+    // A slower, older page finished after a newer one and overwrote it: show the current page again.
+    if (g < routeDone) route_(); else routeDone = Math.max(routeDone, g);
+  }
+}
+async function routeInner() {
+  stopCamera();
+  $('#nav').classList.remove('open');
+  const [, name = 'dashboard', arg] = (location.hash || '#/dashboard').split('/');
+  try {
+    if (name === 'verify') { $('#nav').style.display = 'none'; $('#top').style.visibility = 'hidden'; return await pages.verify(arg); }
+    $('#nav').style.display = ''; $('#top').style.visibility = '';
+    const users = await getAll('users');
+    if (!users.length) { $('#nav').style.display = 'none'; return pages.setup(); }
+    const uid = +sessionStorage.getItem('fams-user');
+    ME = users.find(u => u.id === uid && u.active) || null;
+    if (!ME) { $('#nav').style.display = 'none'; return pages.login(users); }
+    renderNav(name);
+    const p = pages[name]; if (!p) return render(html`<div class="card">Page not found.</div>`);
+    await p(arg ? decodeURIComponent(arg) : undefined);
+  } catch (e) { console.error(e); render(html`<div class="alert a-bad">${e.message}</div>`); }
+}
+window.addEventListener('hashchange', route_);
+$('#menu-btn').onclick = () => $('#nav').classList.toggle('open');
+async function guard(fn, btn) { if (btn) btn.disabled = true; try { await fn(); } catch (e) { console.error(e); toast(e.message, true); } finally { if (btn && btn.isConnected) btn.disabled = false; } }
+
+// ---------- pages ----------
+const pages = {};
+
+pages.setup = () => {
+  render(html`<div class="login card"><h1>First-time setup</h1>
+    <p class="muted">Create the administrator account. Data is stored only in this browser on this device.</p>
+    <form id="f"><label>Full name</label><input name="name" required><br><br><label>PIN / password (min 6 characters)</label><input name="pin" type="password" required minlength="6"><br><br>
+    <label>Company name</label><input name="company" required><br><br><button class="btn">Create administrator</button></form></div>`);
+  $('#f').onsubmit = e => { e.preventDefault(); guard(async () => {
+    const f = e.target, salt = randomHex(16);
+    if (f.pin.value.length < 6) throw new Error('PIN must be at least 6 characters.');
+    const u = { name: f.name.value.trim(), role: 'admin', active: true, salt, pinHash: await hashPin(f.pin.value, salt), created: nowIso() };
+    const st = await settings(); st.companyName = f.company.value.trim();
+    const id = await tx(['users', 'settings'], 'readwrite', async os => { await reqP(os.settings.put(st)); return reqP(os.users.add(u)); });
+    sessionStorage.setItem('fams-user', id); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (_) {}
+    location.hash = '#/dashboard'; route_();
+  }, e.submitter); };
+};
+
+pages.login = users => {
+  render(html`<div class="login card"><h1>Sign in</h1><form id="f"><label>User</label><select name="u">${users.filter(u => u.active).map(u => html`<option value="${u.id}">${u.name} (${u.role})</option>`)}</select><br><br>
+    <label>PIN / password</label><input name="pin" type="password" required autocomplete="current-password"><br><br><button class="btn">Sign in</button></form>
+    <p class="muted">Too many wrong attempts lock sign-in for 1 minute.</p></div>`);
+  $('#f').onsubmit = e => { e.preventDefault(); guard(async () => {
+    const lock = +localStorage.getItem('fams-lock') || 0; if (Date.now() < lock) throw new Error('Too many attempts. Try again in a minute.');
+    const u = users.find(x => x.id === +e.target.u.value);
+    if (!u || await hashPin(e.target.pin.value, u.salt) !== u.pinHash) {
+      const n = (+localStorage.getItem('fams-fails') || 0) + 1; localStorage.setItem('fams-fails', n);
+      if (n >= 5) { localStorage.setItem('fams-lock', Date.now() + 60000); localStorage.setItem('fams-fails', 0); }
+      ME = null; await audit('auth.failed', null, { user: u && u.name }); throw new Error('Wrong PIN.');
+    }
+    localStorage.setItem('fams-fails', 0); sessionStorage.setItem('fams-user', u.id); ME = u; await audit('auth.login'); route_();
+  }, e.submitter); };
+};
+
+pages.dashboard = async () => {
+  const ags = (await getAll('agreements')).filter(a => !a.deletedAt), ids = await getAll('files'), pays = await getAll('payments'), co = await settings();
+  const by = s => ags.filter(a => a.status === s).length, month = today().slice(0, 7);
+  const overdue = []; ags.filter(a => ['pending_signature', 'signed'].includes(a.status)).forEach(a => a.schedule.filter(isOverdue).forEach(s => overdue.push({ a, s })));
+  overdue.sort((x, y) => x.s.due.localeCompare(y.s.due));
+  render(html`<div class="row"><h1>Dashboard</h1>${can('create-agreement') ? html`<a class="btn right" href="#/new">+ New agreement</a>` : ''}</div>
+  <div class="grid g4">
+    ${[['Total agreements', ags.length], ['Awaiting signature', by('pending_signature')], ['Signed (active)', by('signed')], ['Completed', by('completed')]].map(([l, n]) => html`<div class="card stat"><div class="muted">${l}</div><div class="n">${n}</div></div>`)}
+  </div>
+  <div class="grid g3">
+    <div class="card stat"><div class="muted">Outstanding balance (active)</div><div class="n">${money(ags.filter(a => ['pending_signature', 'signed'].includes(a.status)).reduce((t, a) => t + a.balanceCents, 0))} ${co.currency}</div></div>
+    <div class="card stat"><div class="muted">Collected this month</div><div class="n">${money(pays.filter(p => p.paidOn.startsWith(month)).reduce((t, p) => t + p.amountCents, 0))} ${co.currency}</div></div>
+    <a class="card stat" href="#/ids" style="text-decoration:none;color:inherit"><div class="muted">ID documents awaiting human verification</div><div class="n">${ids.filter(f => f.kind === 'id' && f.meta.verification === 'unverified').length}</div></a>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>Overdue installments</h2><div class="tw"><table><tr><th>Agreement</th><th>Buyer</th><th>Due</th><th class="n">Open</th></tr>
+      ${overdue.slice(0, 10).map(o => html`<tr><td><a href="#/a/${o.a.id}">${o.a.number}</a></td><td>${o.a.buyer.fullName}</td><td style="color:var(--bad)">${o.s.due}</td><td class="n">${money(o.s.dueCents - o.s.paidCents)}</td></tr>`)}
+      ${overdue.length ? '' : html`<tr><td colspan="4" class="muted">No overdue installments.</td></tr>`}</table></div></div>
+    <div class="card"><h2>Awaiting signature</h2><table>${ags.filter(a => a.status === 'pending_signature').slice(-8).reverse().map(a => html`<tr><td><a href="#/a/${a.id}">${a.number}</a> · ${a.buyer.fullName}</td><td class="n">${can('sign-agreement') ? html`<a class="btn s o" href="#/sign/${a.id}">Sign</a>` : ''}</td></tr>`)}
+      ${by('pending_signature') ? '' : html`<tr><td class="muted">Nothing waiting.</td></tr>`}</table></div>
+  </div>
+  <div class="card"><h2>Recent agreements</h2>${agreementTable(ags.slice().reverse().slice(0, 8))}</div>`);
+};
+
+function agreementTable(list) {
+  return html`<div class="tw"><table><tr><th>Number</th><th>Date</th><th>Buyer</th><th>Seller</th><th>Type</th><th>Status</th><th class="n">Total</th><th class="n">Balance</th></tr>
+  ${list.map(a => html`<tr><td><a href="#/a/${a.id}"><strong>${a.number}</strong></a></td><td>${a.date}</td><td>${a.buyer.fullName}<div class="muted">${a.buyer.phone}</div></td><td>${a.seller.companyName || a.seller.fullName}</td><td>${a.paymentType}</td><td>${badge(a.status)}</td><td class="n">${money(a.totalCents)}</td><td class="n">${money(a.balanceCents)}</td></tr>`)}
+  ${list.length ? '' : html`<tr><td colspan="8" class="muted center">No agreements match.</td></tr>`}</table></div>`;
+}
+
+pages.agreements = async () => {
+  const all = (await getAll('agreements')).filter(a => !a.deletedAt);
+  const st = JSON.parse(sessionStorage.getItem('fams-filter') || '{}');
+  render(html`<div class="row"><h1>All Agreements</h1>${can('create-agreement') ? html`<a class="btn right" href="#/new">+ New agreement</a>` : ''}</div>
+  <form class="card grid g4" id="flt">
+    <div><label>Search</label><input name="q" value="${st.q || ''}" placeholder="Number, buyer, phone, ID, seller, item"></div>
+    <div><label>Status</label><select name="status"><option value="">Any</option>${['draft', 'pending_signature', 'signed', 'completed', 'cancelled'].map(s => html`<option value="${s}" ${st.status === s ? 'selected' : ''}>${label(s)}</option>`)}</select></div>
+    <div><label>From</label><input type="date" name="from" value="${st.from || ''}"></div><div><label>To</label><input type="date" name="to" value="${st.to || ''}"></div>
+    <div><label>Payment</label><select name="pt"><option value="">Any</option><option value="full" ${st.pt === 'full' ? 'selected' : ''}>Full</option><option value="installment" ${st.pt === 'installment' ? 'selected' : ''}>Installment</option></select></div>
+    <div><label>Sort</label><select name="sort">${[['newest', 'Newest first'], ['oldest', 'Oldest first'], ['total', 'Highest total'], ['balance', 'Highest balance']].map(([k, l]) => html`<option value="${k}" ${st.sort === k ? 'selected' : ''}>${l}</option>`)}</select></div>
+    <div class="row" style="align-items:end"><button class="btn">Search</button><button type="button" class="btn o" id="reset">Reset</button></div>
+  </form><div class="card" id="res"></div>`);
+  const draw = (page = 1) => {
+    const f = $('#flt'), q = f.q.value.trim().toLowerCase(), cur = { q: f.q.value, status: f.status.value, from: f.from.value, to: f.to.value, pt: f.pt.value, sort: f.sort.value };
+    sessionStorage.setItem('fams-filter', JSON.stringify(cur));
+    let list = all.filter(a => (!cur.status || a.status === cur.status) && (!cur.pt || a.paymentType === cur.pt) && (!cur.from || a.date >= cur.from) && (!cur.to || a.date <= cur.to)
+      && (!q || [a.number, a.buyer.fullName, a.buyer.phone, a.buyer.idNumber, a.seller.fullName, a.seller.companyName, ...a.items.map(i => i.name)].some(x => String(x || '').toLowerCase().includes(q))));
+    list.sort({ newest: (x, y) => y.id - x.id, oldest: (x, y) => x.id - y.id, total: (x, y) => y.totalCents - x.totalCents, balance: (x, y) => y.balanceCents - x.balanceCents }[cur.sort || 'newest']);
+    const per = 20, pagesN = Math.max(1, Math.ceil(list.length / per)); page = Math.min(page, pagesN);
+    $('#res').innerHTML = esc(html`${agreementTable(list.slice((page - 1) * per, page * per))}<div class="row" style="margin-top:10px"><span class="muted">${list.length} result(s) · page ${page} of ${pagesN}</span>
+      <button class="btn s o right" data-p="${page - 1}" ${page <= 1 ? 'disabled' : ''}>‹ Prev</button><button class="btn s o" data-p="${page + 1}" ${page >= pagesN ? 'disabled' : ''}>Next ›</button></div>`);
+    $$('#res [data-p]').forEach(b => b.onclick = () => draw(+b.dataset.p));
+  };
+  $('#flt').onsubmit = e => { e.preventDefault(); draw(); };
+  $('#reset').onclick = () => { sessionStorage.removeItem('fams-filter'); $('#flt').reset(); $$('#flt input').forEach(i => i.value = ''); $$('#flt select').forEach(s => s.selectedIndex = 0); draw(); };
+  draw();
+};
+
+// ----- create / edit -----
+function itemRow(it = {}) { return html`<tr class="item-row"><td><input data-f="name" value="${it.name || ''}" aria-label="Furniture name"></td><td><input data-f="desc" value="${it.description || ''}" aria-label="Description"></td>
+  <td style="width:90px"><input data-f="qty" type="number" min="1" step="1" value="${it.quantity || 1}" aria-label="Quantity"></td><td style="width:140px"><input data-f="price" type="number" min="0" step="0.01" value="${it.unitCents != null ? (it.unitCents / 100).toFixed(2) : ''}" aria-label="Unit price"></td>
+  <td class="n line-total">0.00</td><td><button type="button" class="btn s d rm-item" aria-label="Remove">✕</button></td></tr>`; }
+function witRow(w = {}) { return html`<div class="wit-row card" style="padding:10px"><div class="grid g2"><input data-f="wname" placeholder="Witness full name" value="${w.fullName || ''}"><input data-f="wphone" placeholder="Phone" value="${w.phone || ''}">
+  <input data-f="wid" placeholder="ID number" value="${w.idNumber || ''}"><input data-f="waddr" placeholder="Address" value="${w.address || ''}"></div><button type="button" class="btn s o rm-wit" style="margin-top:6px">Remove witness</button></div>`; }
+
+pages.new = async () => agreementForm(null);
+pages.edit = async id => {
+  const a = await getOne('agreements', +id); if (!a) throw new Error('Agreement not found.');
+  if (a.lockedAt || a.signatures.length || a.status !== 'pending_signature') throw new Error('This agreement can no longer be edited (signing has started or it is locked/cancelled).');
+  if ((await getAll('payments')).some(p => p.agreementId === a.id)) throw new Error('Payments have been recorded, so the financial terms cannot be edited.');
+  return agreementForm(a);
+};
+async function agreementForm(a) {
+  need('create-agreement');
+  const co = await settings(), e = a || {}, s = e.seller || { companyName: co.companyName }, b = e.buyer || { idType: 'national_id' };
+  render(html`<h1>${a ? 'Edit agreement ' + a.number : 'Create Agreement'}</h1>
+  ${a ? html`<div class="alert a-info">Editing is allowed only until signing starts. Every edit creates a new version; the previous version stays in the history.</div>` : ''}
+  <form id="af" novalidate>
+  <div class="grid g2">
+    <div class="card"><h2>Seller</h2><div class="grid g2">
+      <div><label>Full name *</label><input name="s_name" value="${s.fullName || ''}"></div><div><label>Company name</label><input name="s_company" value="${s.companyName || ''}"></div>
+      <div><label>Phone *</label><input name="s_phone" type="tel" value="${s.phone || ''}"></div><div><label>ID number *</label><input name="s_id" value="${s.idNumber || ''}"></div>
+      <div style="grid-column:1/-1"><label>Address *</label><input name="s_addr" value="${s.address || ''}"></div>
+      ${a ? '' : html`<div><label>Seller ID front (optional)</label><input type="file" name="s_front" accept="image/*,application/pdf" capture="environment"></div><div><label>Seller ID back (optional)</label><input type="file" name="s_back" accept="image/*,application/pdf" capture="environment"></div>`}
+    </div></div>
+    <div class="card"><h2>Buyer</h2><div class="grid g2">
+      <div><label>Full name *</label><input name="b_name" value="${b.fullName || ''}"></div><div><label>Phone *</label><input name="b_phone" type="tel" value="${b.phone || ''}"></div>
+      <div><label>ID type *</label><select name="b_idtype">${[['national_id', 'National ID'], ['passport', 'Passport'], ['other', 'Other']].map(([k, l]) => html`<option value="${k}" ${b.idType === k ? 'selected' : ''}>${l}</option>`)}</select></div>
+      <div><label>ID / passport number *</label><input name="b_id" value="${b.idNumber || ''}"></div>
+      <div style="grid-column:1/-1"><label>Address *</label><input name="b_addr" value="${b.address || ''}"></div>
+      ${a ? '' : html`<div><label>Buyer ID front *</label><input type="file" name="b_front" accept="image/*,application/pdf" capture="environment"></div><div><label>Buyer ID back *</label><input type="file" name="b_back" accept="image/*,application/pdf" capture="environment"></div>`}
+    </div></div>
+  </div>
+  <div class="card"><h2>Furniture</h2><div class="tw"><table id="items"><tr><th>Furniture name *</th><th>Description</th><th>Qty *</th><th>Unit price *</th><th class="n">Total</th><th></th></tr>
+    ${(e.items && e.items.length ? e.items : [{}]).map(itemRow)}</table></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn s o" id="add-item">+ Add item</button><strong class="right">Total (${co.currency}): <span id="grand">0.00</span></strong></div></div>
+  <div class="grid g2">
+    <div class="card"><h2>Payment</h2>
+      <div class="row"><label><input type="radio" name="ptype" value="full" ${e.paymentType !== 'installment' ? 'checked' : ''}> Full payment</label>
+      <label><input type="radio" name="ptype" value="installment" ${e.paymentType === 'installment' ? 'checked' : ''}> Installment payment</label></div>
+      <div id="inst" class="grid g2" style="margin-top:8px">
+        <div><label>Initial deposit</label><input name="deposit" type="number" min="0" step="0.01" value="${e.depositCents != null && e.paymentType === 'installment' ? (e.depositCents / 100).toFixed(2) : '0'}"></div>
+        <div><label>Number of installments</label><input name="count" type="number" min="1" max="120" value="${e.count || 3}"></div>
+        <div><label>Frequency</label><select name="frequency"><option value="monthly">Monthly</option><option value="weekly" ${e.frequency === 'weekly' ? 'selected' : ''}>Weekly</option></select></div>
+        <div><label>First installment due</label><input name="first_due" type="date" value="${e.firstDue || ''}"></div>
+      </div>
+      <p><strong>Remaining balance after deposit: <span id="remaining">0.00</span></strong></p>
+      <div class="muted">Payment schedule (calculated automatically):</div>
+      <table><tbody id="sched"></tbody></table><div id="calc-err" class="alert a-warn" style="display:none;margin-top:8px"></div></div>
+    <div class="card"><h2>Date, location & witness</h2><div class="grid g2">
+      <div><label>Agreement date *</label><input name="date" type="date" value="${e.date || today()}"></div><div><label>Location *</label><input name="location" value="${e.location || co.location || ''}"></div></div>
+      <h3>Witnesses</h3><div id="wits">${(e.witnesses || []).map(witRow)}</div><button type="button" class="btn s o" id="add-wit">+ Add witness</button>
+      <p class="muted">If a witness is added, the witness must also sign before the agreement is finalised.</p></div>
+  </div>
+  <div class="card"><h2>Terms and notes</h2><label>Terms and conditions *</label><textarea name="terms" rows="8">${e.terms || co.terms}</textarea><br><br><label>Internal notes</label><textarea name="notes" rows="2">${e.notes || ''}</textarea></div>
+  <div class="row"><button class="btn g" id="save">💾 ${a ? 'Save changes' : 'Save agreement'}</button><a class="btn o" href="${a ? '#/a/' + a.id : '#/agreements'}">Cancel</a></div>
+  </form>`);
+  const f = $('#af');
+  const recalc = () => {
+    let total = 0;
+    $$('.item-row', f).forEach(r => { let line = 0; try { line = Math.max(0, parseInt($('[data-f=qty]', r).value, 10) || 0) * Math.max(0, toCents($('[data-f=price]', r).value)); } catch (_) {} $('.line-total', r).textContent = money(line); total += line; });
+    $('#grand').textContent = money(total);
+    const inst = f.ptype.value === 'installment'; $('#inst').style.display = inst ? '' : 'none';
+    const d = readForm(f), sc = $('#sched'), err = $('#calc-err'); sc.innerHTML = ''; err.style.display = 'none';
+    try {
+      const c = calculate(d.items.filter(i => i.unitPrice !== ''), { paymentType: d.paymentType, deposit: d.deposit, count: d.count, frequency: d.frequency, firstDue: d.firstDue, date: d.date });
+      $('#remaining').textContent = money(c.total - c.deposit);
+      sc.innerHTML = esc(c.schedule.map(s => html`<tr><td>${s.label}</td><td>${s.due}</td><td class="n">${money(s.dueCents)}</td></tr>`));
+    } catch (x) { $('#remaining').textContent = '—'; if (total > 0) { err.textContent = x.message; err.style.display = ''; } }
+  };
+  f.addEventListener('input', recalc); f.addEventListener('change', recalc);
+  $('#add-item').onclick = () => { $('#items tbody').insertAdjacentHTML('beforeend', esc(itemRow())); recalc(); };
+  $('#items').onclick = ev => { const bt = ev.target.closest('.rm-item'); if (!bt) return; if ($$('.item-row').length <= 1) return toast('An agreement needs at least one item.', true); bt.closest('tr').remove(); recalc(); };
+  $('#add-wit').onclick = () => { if ($$('.wit-row').length < 3) $('#wits').insertAdjacentHTML('beforeend', esc(witRow())); };
+  $('#wits').onclick = ev => { const bt = ev.target.closest('.rm-wit'); if (bt) bt.closest('.wit-row').remove(); };
+  recalc();
+  f.onsubmit = ev => { ev.preventDefault(); guard(async () => {
+    const d = readForm(f); validateParties(d);
+    const c = calculate(d.items, { paymentType: d.paymentType, deposit: d.deposit, count: d.count, frequency: d.frequency, firstDue: d.firstDue, date: d.date });
+    const uploads = a ? [] : [['buyer', 'front', f.b_front.files[0]], ['buyer', 'back', f.b_back.files[0]], ['seller', 'front', f.s_front.files[0]], ['seller', 'back', f.s_back.files[0]]];
+    if (!a && (!uploads[0][2] || !uploads[1][2])) throw new Error('Buyer ID front and back scans are required.');
+    for (const u of uploads) await validateUpload(u[2]);
+    const isNew = !a, ag = a ? JSON.parse(JSON.stringify(a)) : { token: randomHex(32), status: 'pending_signature', created: nowIso(), createdBy: ME.name, signatures: [], version: 0, number: 'TMP-' + randomHex(6) };
+    Object.assign(ag, { seller: d.seller, buyer: d.buyer, witnesses: d.witnesses, items: c.lines, paymentType: d.paymentType, depositCents: c.deposit, totalCents: c.total, balanceCents: c.total,
+      count: d.paymentType === 'installment' ? +d.count : 0, frequency: d.paymentType === 'installment' ? d.frequency : null, firstDue: d.paymentType === 'installment' ? d.firstDue : null,
+      date: d.date, location: d.location, terms: d.terms, notes: d.notes, schedule: c.schedule, version: ag.version + 1 });
+    const idRecs = []; for (const [party, side, file] of uploads) if (file) idRecs.push(await fileRecord(file, 'id', null, { party, side, idType: party === 'buyer' ? d.buyer.idType : 'national_id', verification: 'unverified' }, file.name));
+    // 1st write: get the database id → sequential agreement number
+    if (isNew) { const tmp = await tx('agreements', 'readwrite', os => reqP(os.agreements.add(Object.assign({}, ag, { status: 'draft' })))); ag.id = tmp; ag.number = `FA-${d.date.slice(0, 4)}-${String(tmp).padStart(6, '0')}`; }
+    try {
+      const pdf = await agreementPdf(ag, false), pdfRec = await fileRecord(pdf, 'agreement_pdf', ag.id, { type: 'original', version: ag.version }, ag.number + '.pdf');
+      ag.originalHash = pdfRec.sha256;
+      await saveAgreement(ag, async os => {
+        ag.originalFileId = await reqP(os.files.add(pdfRec)); await reqP(os.agreements.put(ag));
+        for (const r of idRecs) { r.agreementId = ag.id; await reqP(os.files.add(r)); }
+        await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: isNew ? 'agreement.created' : 'agreement.updated', agreementId: ag.id, details: { total: money(ag.totalCents), version: ag.version, originalHash: ag.originalHash } }));
+      }, isNew ? 'created' : 'updated');
+    } catch (x) { if (isNew) await tx('agreements', 'readwrite', os => reqP(os.agreements.delete(ag.id))); throw x; }
+    toast(`Agreement ${ag.number} saved. Next: collect signatures.`); location.hash = '#/a/' + ag.id;
+  }, $('#save')); };
+}
+
+// ----- agreement details -----
+pages.a = async id => {
+  const a = await getOne('agreements', +id); if (!a || a.deletedAt) throw new Error('Agreement not found.');
+  const co = await settings(), files = (await getAll('files')).filter(f => f.agreementId === a.id), docs = (await getAll('docs')).filter(d => d.agreementId === a.id);
+  const pays = (await getAll('payments')).filter(p => p.agreementId === a.id), vers = (await getAll('versions')).filter(v => v.agreementId === a.id), logs = (await getAll('audit')).filter(l => l.agreementId === a.id).reverse();
+  const req = requiredRoles(a, co), paid = pays.reduce((t, p) => t + p.amountCents, 0), editable = !a.lockedAt && a.status === 'pending_signature' && !a.signatures.length && !pays.length;
+  const qr = QR.canvas(verifyUrl(a), 4).toDataURL();
+  render(html`<div class="row"><div><h1 style="margin-bottom:2px">${a.number} ${badge(a.status)}</h1><div class="muted">${a.date} · ${a.location} · created by ${a.createdBy} · version ${a.version}${a.lockedAt ? ' · 🔒 locked ' + fmtDT(a.lockedAt) : ''}</div></div>
+    <div class="row right">
+      ${editable && can('create-agreement') ? html`<a class="btn o" href="#/edit/${a.id}">Edit</a>` : ''}
+      ${a.status === 'pending_signature' && can('sign-agreement') ? html`<a class="btn" href="#/sign/${a.id}">Collect signatures</a>` : ''}
+      <button class="btn o" data-pdf="original">Original PDF</button>${a.signedFileId ? html`<button class="btn g" data-pdf="signed">Signed PDF</button>` : ''}
+      ${can('cancel-agreement') && !['cancelled', 'completed'].includes(a.status) ? html`<button class="btn d" id="cancel">Cancel</button>` : ''}
+      ${can('delete-agreement') && editable ? html`<button class="btn d" id="del">Delete draft</button>` : ''}
+    </div></div>
+  ${a.status === 'cancelled' ? html`<div class="alert a-bad">Cancelled ${fmtDT(a.cancelledAt)}: ${a.cancelReason}</div>` : ''}
+  <div class="grid g2">
+    ${[['Seller', a.seller], ['Buyer', a.buyer]].map(([t, p]) => html`<div class="card"><div class="muted">${t}</div><strong>${p.fullName}</strong>${p.companyName ? html`<div>${p.companyName}</div>` : ''}<div>${p.phone}</div><div>${p.address}</div><div class="muted">ID: ${p.idNumber} ${p.idType ? '(' + label(p.idType) + ')' : ''}</div></div>`)}
+  </div>
+  <div class="card"><h2>Furniture</h2><div class="tw"><table><tr><th>Item</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Total</th></tr>
+    ${a.items.map(i => html`<tr><td>${i.name}<div class="muted">${i.description}</div></td><td class="n">${i.quantity}</td><td class="n">${money(i.unitCents)}</td><td class="n">${money(i.lineCents)}</td></tr>`)}
+    <tr><th colspan="3" class="n">Total (${co.currency})</th><th class="n">${money(a.totalCents)}</th></tr><tr><td colspan="3" class="n">Paid to date</td><td class="n">${money(paid)}</td></tr><tr><th colspan="3" class="n">Outstanding balance</th><th class="n">${money(a.balanceCents)}</th></tr></table></div></div>
+  <div class="grid g2">
+  <div class="card"><h2>Payment schedule <span class="badge">${a.paymentType}</span></h2><div class="tw"><table><tr><th>Payment</th><th>Due</th><th class="n">Due amount</th><th class="n">Paid</th><th>Status</th></tr>
+    ${a.schedule.map(s => html`<tr><td>${s.label}</td><td>${s.due}</td><td class="n">${money(s.dueCents)}</td><td class="n">${money(s.paidCents)}</td><td>${badge(s.status)} ${isOverdue(s) && a.status !== 'cancelled' ? badge('overdue') : ''}</td></tr>`)}</table></div>
+    <h3>Payment history</h3><div class="tw"><table><tr><th>Date</th><th>Method</th><th>Ref</th><th class="n">Amount</th><th>By</th><th>Evidence</th></tr>
+    ${pays.map(p => html`<tr><td>${p.paidOn}</td><td>${label(p.method)}</td><td>${p.reference}</td><td class="n">${money(p.amountCents)}</td><td>${p.recordedBy}</td><td>${p.evidenceFileId ? html`<a href="#" data-open="${p.evidenceFileId}">View</a>` : '—'}</td></tr>`)}
+    ${pays.length ? '' : html`<tr><td colspan="6" class="muted">No payments yet.</td></tr>`}</table></div>
+    ${can('record-payment') && a.status !== 'cancelled' && a.balanceCents > 0 ? html`<form id="payf" class="grid g2" style="margin-top:10px">
+      <div><label>Amount</label><input name="amount" type="number" step="0.01" min="0.01" required></div><div><label>Paid on</label><input name="paid_on" type="date" value="${today()}" max="${today()}"></div>
+      <div><label>Method</label><select name="method">${['cash', 'bank_transfer', 'mobile_money', 'cheque', 'card', 'other'].map(m => html`<option value="${m}">${label(m)}</option>`)}</select></div><div><label>Reference</label><input name="reference"></div>
+      <div><label>Receipt / evidence</label><input name="evidence" type="file" accept="image/*,application/pdf" capture="environment"></div><div style="align-self:end"><button class="btn g">Record payment</button></div></form>` : ''}
+  </div>
+  <div>
+    <div class="card center"><img src="${qr}" alt="Verification QR" style="max-width:190px;width:100%"><div class="muted" style="word-break:break-all">${verifyUrl(a)}</div>
+      <div class="row" style="justify-content:center;margin-top:6px"><button class="btn s o" id="qrdl">Download QR</button><a class="btn s o" href="#/verify/${a.token}">Open verification page</a></div></div>
+    <div class="card"><h2>Signatures</h2>${req.map(r => { const s = a.signatures.find(x => x.role === r); return html`<div style="border-bottom:1px solid var(--line);padding:6px 0"><strong style="text-transform:capitalize">${r}</strong> ${s ? badge('signed') : badge('pending_signature')}
+      ${s ? html`<div><img data-file="${s.fileId}" alt="${r} signature" style="max-height:70px;max-width:100%"></div><div class="muted">${s.name} · ${fmtDT(s.signedAt)} · captured by ${s.capturedBy}</div>` : ''}</div>`; })}</div>
+    ${a.witnesses.length ? html`<div class="card"><h2>Witnesses</h2>${a.witnesses.map(w => html`<div><strong>${w.fullName}</strong> <span class="muted">${w.phone} ${w.idNumber ? '· ID ' + w.idNumber : ''} ${w.address}</span></div>`)}</div>` : ''}
+    <div class="card"><h2>Document integrity</h2><div class="muted">Original PDF SHA-256</div><code>${a.originalHash}</code><div class="muted" style="margin-top:6px">Signed PDF SHA-256</div><code>${a.signedHash || 'not signed yet'}</code></div>
+  </div></div>
+  <div class="card"><h2>Identity documents</h2><div class="alert a-info">OCR text is only a machine reading of the image. Identity counts as <strong>verified</strong> only after a manager checks the physical document.</div>
+    <div class="thumbs">${files.filter(f => f.kind === 'id').map(f => html`<a class="thumb" href="#/id/${f.id}" style="text-decoration:none;color:inherit">${f.mime.startsWith('image/') ? html`<img data-file="${f.id}" alt="ID">` : html`<div style="height:110px;display:flex;align-items:center;justify-content:center">📄 PDF</div>`}
+      <span style="text-transform:capitalize">${f.meta.party} · ${f.meta.side}</span><br>${badge(f.meta.verification)}</a>`)}</div>
+    ${can('upload-evidence') ? html`<form id="idf" class="grid g4" style="margin-top:10px"><div><label>Party</label><select name="party"><option value="buyer">Buyer</option><option value="seller">Seller</option></select></div>
+      <div><label>Side</label><select name="side"><option value="front">Front</option><option value="back">Back</option></select></div><div><label>File</label><input type="file" name="file" accept="image/*,application/pdf" capture="environment" required></div><div style="align-self:end"><button class="btn o">Upload ID</button></div></form>` : ''}</div>
+  <div class="card"><div class="row"><h2>Scanned documents & evidence</h2>${can('upload-evidence') ? html`<a class="btn s o right" href="#/scanner/${a.id}">📷 Scan / upload</a>` : ''}</div>
+    <table>${docs.map(d => html`<tr><td><a href="#/doc/${d.id}">${d.title}</a> <span class="muted">· ${label(d.category)} · ${d.pageCount} page(s) · ${d.created.slice(0, 10)}</span></td><td><code>${d.sha256.slice(0, 12)}…</code></td></tr>`)}
+    ${docs.length ? '' : html`<tr><td class="muted">No scanned documents yet. Scan the signed paper copy here after signing.</td></tr>`}</table></div>
+  <div class="grid g2"><div class="card"><h2>Version history</h2><table><tr><th>#</th><th>Event</th><th>When</th><th>By</th><th>Snapshot SHA-256</th></tr>
+    ${vers.map(v => html`<tr><td>${v.version}</td><td>${v.event}</td><td>${fmtDT(v.at)}</td><td>${v.by || '—'}</td><td><code>${v.hash.slice(0, 16)}…</code></td></tr>`)}</table></div>
+  <div class="card"><h2>Audit history</h2><div style="max-height:360px;overflow:auto"><table>${logs.map(l => html`<tr><td style="white-space:nowrap">${fmtDT(l.at)}</td><td>${l.user}</td><td><code>${l.action}</code></td><td class="muted" style="word-break:break-all">${l.details ? JSON.stringify(l.details) : ''}</td></tr>`)}</table></div></div></div>
+  ${a.notes ? html`<div class="card"><h2>Internal notes</h2><div class="pre">${a.notes}</div></div>` : ''}<div class="card"><h2>Terms</h2><div class="pre">${a.terms}</div></div>`);
+  await hydrateImages();
+  $$('[data-pdf]').forEach(b => b.onclick = () => guard(async () => { const f = await getOne('files', b.dataset.pdf === 'signed' ? a.signedFileId : a.originalFileId); await audit('agreement.pdf_opened', a.id, { type: b.dataset.pdf }); openBlob(f.blob); }));
+  $$('[data-open]').forEach(l => l.onclick = ev => { ev.preventDefault(); guard(async () => openBlob((await getOne('files', +l.dataset.open)).blob)); });
+  $('#qrdl').onclick = () => QR.canvas(verifyUrl(a), 10).toBlob(b => download(b, a.number + '-qr.png'));
+  if ($('#cancel')) $('#cancel').onclick = () => guard(async () => { need('cancel-agreement'); const r = prompt('Reason for cancelling (min 5 characters). The agreement stays in the archive.'); if (!r || r.trim().length < 5) return;
+    const x = await getOne('agreements', a.id); x.status = 'cancelled'; x.cancelledAt = nowIso(); x.cancelReason = r.trim(); x.version++;
+    await saveAgreement(x, os => reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'agreement.cancelled', agreementId: a.id, details: { reason: r } })), 'cancelled'); route_(); });
+  if ($('#del')) $('#del').onclick = () => guard(async () => { need('delete-agreement'); if (!confirm('Delete this unsigned draft? It is hidden but kept in the database and audit log.')) return;
+    const x = await getOne('agreements', a.id); x.deletedAt = nowIso(); await saveAgreement(x, os => reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'agreement.deleted', agreementId: a.id }))); location.hash = '#/agreements'; });
+  if ($('#payf')) $('#payf').onsubmit = ev => { ev.preventDefault(); guard(() => recordPayment(a.id, ev.target), ev.submitter); };
+  if ($('#idf')) $('#idf').onsubmit = ev => { ev.preventDefault(); guard(async () => { need('upload-evidence'); const f = ev.target, file = f.file.files[0]; await validateUpload(file);
+    const rec = await fileRecord(file, 'id', a.id, { party: f.party.value, side: f.side.value, idType: f.party.value === 'buyer' ? a.buyer.idType : 'national_id', verification: 'unverified' }, file.name);
+    await tx(['files', 'audit'], 'readwrite', async os => { await reqP(os.files.add(rec)); await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'identity_document.uploaded', agreementId: a.id, details: { sha256: rec.sha256 } })); });
+    toast('ID uploaded.'); route_(); }, ev.submitter); };
+};
+async function hydrateImages() { for (const img of $$('img[data-file]')) { const f = await getOne('files', +img.dataset.file); if (f) img.src = blobUrl(f); } }
+function requiredRoles(a, co) { const r = ['buyer', 'seller']; if (co.witnessRequired || a.witnesses.length) r.push('witness'); return r; }
+
+async function recordPayment(agreementId, f) {
+  need('record-payment');
+  const amount = toCents(f.amount.value), file = f.evidence.files[0];
+  if (!f.paid_on.value || f.paid_on.value > today()) throw new Error('Payment date cannot be in the future.');
+  await validateUpload(file);
+  const ev = file ? await fileRecord(file, 'payment_evidence', agreementId, {}, file.name) : null;
+  const a = await getOne('agreements', agreementId);
+  if (a.status === 'cancelled') throw new Error('Cannot record payments on a cancelled agreement.');
+  if (amount <= 0 || amount > a.balanceCents) throw new Error('Amount must be more than zero and not more than the outstanding balance (' + money(a.balanceCents) + ').');
+  allocate(a.schedule, amount);
+  const before = a.balanceCents; a.balanceCents -= amount;
+  if (a.balanceCents === 0 && a.status === 'signed') a.status = 'completed';
+  await saveAgreement(a, async os => {
+    const evId = ev ? await reqP(os.files.add(ev)) : null;
+    const pid = await reqP(os.payments.add({ agreementId, amountCents: amount, paidOn: f.paid_on.value, method: f.method.value, reference: f.reference.value.trim(), evidenceFileId: evId, evidenceHash: ev && ev.sha256, recordedBy: ME.name, created: nowIso() }));
+    await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'payment.recorded', agreementId, details: { paymentId: pid, amount: money(amount), balanceBefore: money(before), balanceAfter: money(a.balanceCents) } }));
+  });
+  toast('Payment recorded. Remaining balance: ' + money(a.balanceCents)); route_();
+}
+
+// ----- signatures -----
+function SigPad(canvas) {
+  const strokes = []; let cur = null; const ctx = canvas.getContext('2d');
+  const resize = () => { const r = Math.max(window.devicePixelRatio || 1, 1); canvas.width = canvas.offsetWidth * r; canvas.height = canvas.offsetHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); redraw(); };
+  const pos = e => { const b = canvas.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top, p: e.pressure > 0 ? e.pressure : 0.5 }; };
+  function seg(s) { ctx.strokeStyle = '#0b1f4d'; ctx.lineCap = ctx.lineJoin = 'round';
+    if (s.length === 1) { ctx.beginPath(); ctx.arc(s[0].x, s[0].y, 1.4, 0, 7); ctx.fillStyle = '#0b1f4d'; ctx.fill(); return; }
+    for (let i = 1; i < s.length; i++) { const a = s[i - 1], b = s[i]; ctx.lineWidth = 1.2 + 2.2 * b.p; ctx.beginPath(); ctx.moveTo(a.x, a.y); const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; ctx.quadraticCurveTo(a.x, a.y, mx, my); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+  function redraw() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.restore(); strokes.forEach(seg); }
+  canvas.addEventListener('pointerdown', e => { e.preventDefault(); canvas.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); seg(cur); });
+  canvas.addEventListener('pointermove', e => { if (!cur) return; e.preventDefault(); cur.push(pos(e)); seg(cur.slice(-2)); });
+  const end = () => { cur = null; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  window.addEventListener('resize', resize); resize();
+  return { clear() { strokes.length = 0; redraw(); }, undo() { strokes.pop(); redraw(); }, points: () => strokes.reduce((t, s) => t + s.length, 0),
+    length: () => strokes.reduce((t, s) => t + s.slice(1).reduce((u, p, i) => u + Math.hypot(p.x - s[i].x, p.y - s[i].y), 0), 0),
+    toBlob: () => canvasBlob(canvas, 'image/png') };
+}
+pages.sign = async id => {
+  need('sign-agreement');
+  const a = await getOne('agreements', +id); if (!a) throw new Error('Agreement not found.');
+  const co = await settings(), req = requiredRoles(a, co), open = req.filter(r => !a.signatures.some(s => s.role === r));
+  render(html`<h1>Sign agreement ${a.number}</h1><p class="muted">Hand the device to each signer. Each signature is stored with date, time and device details and cannot be changed afterwards.</p>
+  <div class="grid g2"><div>${a.status !== 'pending_signature' || !open.length ? html`<div class="alert a-ok">All required signatures are captured. <a href="#/a/${a.id}">Back to agreement</a></div>` : html`
+    <form id="sf" class="card"><div class="grid g2"><div><label>Who is signing?</label><select name="role">${open.map(r => html`<option value="${r}">${r}</option>`)}</select></div>
+      <div id="wsel" style="display:none"><label>Witness</label><select name="witness">${a.witnesses.map((w, i) => html`<option value="${i}">${w.fullName}</option>`)}</select>${a.witnesses.length ? '' : html`<div class="alert a-bad">A witness is required but none is recorded.</div>`}</div></div>
+      <p id="signer-name"></p><div class="sigbox"><canvas id="pad" aria-label="Signature area"></canvas><div class="line"></div></div>
+      <label style="font-weight:400;margin-top:10px"><input type="checkbox" name="confirm"> I have read this agreement and I sign it voluntarily.</label>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn o" id="clr">Clear</button><button type="button" class="btn o" id="undo">Undo</button><button class="btn g right" id="savesig">Save signature</button></div></form>`}</div>
+  <div><div class="card"><h2>Summary</h2><div><strong>Seller:</strong> ${a.seller.fullName} ${a.seller.companyName ? '(' + a.seller.companyName + ')' : ''}</div><div><strong>Buyer:</strong> ${a.buyer.fullName}</div>
+    <ul>${a.items.map(i => html`<li>${i.quantity} × ${i.name} — ${money(i.lineCents)}</li>`)}</ul><strong>Total: ${money(a.totalCents)} ${co.currency}</strong> (${a.paymentType})<br><br><button class="btn s o" id="readpdf">Read full agreement (PDF)</button></div>
+    <div class="card"><h2>Progress</h2>${req.map(r => html`<div class="row" style="text-transform:capitalize">${r} <span class="right">${a.signatures.some(s => s.role === r) ? badge('signed') : badge('pending_signature')}</span></div>`)}</div></div></div>`);
+  $('#readpdf').onclick = async () => openBlob((await getOne('files', a.originalFileId)).blob);
+  if (!$('#sf')) return;
+  const pad = SigPad($('#pad')), f = $('#sf');
+  const who = () => { const r = f.role.value; $('#wsel').style.display = r === 'witness' ? '' : 'none'; $('#signer-name').textContent = 'Signer: ' + (r === 'buyer' ? a.buyer.fullName : r === 'seller' ? a.seller.fullName : (a.witnesses[+f.witness.value] || {}).fullName || '—'); };
+  f.role.onchange = () => { pad.clear(); who(); }; f.witness.onchange = who; who();
+  $('#clr').onclick = pad.clear; $('#undo').onclick = pad.undo;
+  f.onsubmit = ev => { ev.preventDefault(); guard(async () => {
+    if (pad.points() < 10 || pad.length() < 60) throw new Error('The signature is empty or too short. Please sign in the box.');
+    if (!f.confirm.checked) throw new Error('The signer must confirm they have read and agree to the agreement.');
+    const role = f.role.value, x = await getOne('agreements', a.id);
+    if (x.status !== 'pending_signature' || x.lockedAt) throw new Error('This agreement is not awaiting signatures.');
+    if (x.signatures.some(s => s.role === role)) throw new Error('The ' + role + ' has already signed.');
+    const name = role === 'buyer' ? x.buyer.fullName : role === 'seller' ? x.seller.fullName : (x.witnesses[+f.witness.value] || {}).fullName;
+    if (!name) throw new Error('No witness selected.');
+    const png = await pad.toBlob(), rec = await fileRecord(png, 'signature', x.id, { role }, role + '.png');
+    const sig = { role, name, hash: rec.sha256, signedAt: nowIso(), capturedBy: ME.name, device: navigator.userAgent.slice(0, 300) };
+    const fileId = await tx('files', 'readwrite', os => reqP(os.files.add(rec))); sig.fileId = fileId;
+    x.signatures.push(sig);
+    let signedRec = null;
+    if (requiredRoles(x, await settings()).every(r => x.signatures.some(s => s.role === r))) {
+      x.signedAt = nowIso(); x.version++;
+      const pdf = await agreementPdf(x, true); signedRec = await fileRecord(pdf, 'agreement_pdf', x.id, { type: 'signed' }, x.number + '-signed.pdf');
+      x.signedHash = signedRec.sha256; x.lockedAt = nowIso(); x.status = x.balanceCents <= 0 ? 'completed' : 'signed';
+    }
+    try {
+      await saveAgreement(x, async os => {
+        if (signedRec) { x.signedFileId = await reqP(os.files.add(signedRec)); await reqP(os.agreements.put(x)); }
+        await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'signature.captured', agreementId: x.id, details: { role, name, imageHash: rec.sha256 } }));
+        if (signedRec) await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'agreement.signed', agreementId: x.id, details: { signedHash: x.signedHash } }));
+      }, signedRec ? 'signed' : null);
+    } catch (e) { await tx('files', 'readwrite', os => reqP(os.files.delete(fileId))); throw e; }
+    toast(role + ' signature saved.' + (signedRec ? ' All parties signed: signed PDF generated and agreement locked.' : ''));
+    location.hash = signedRec ? '#/a/' + x.id : '#/sign/' + x.id; if (!signedRec) route_();
+  }, $('#savesig')); };
+};
+pages.signatures = async () => {
+  const ags = (await getAll('agreements')).filter(a => !a.deletedAt), co = await settings();
+  const sigs = ags.flatMap(a => a.signatures.map(s => ({ a, s }))).sort((x, y) => y.s.signedAt.localeCompare(x.s.signedAt));
+  render(html`<h1>Signatures</h1><div class="card"><h2>Awaiting signatures</h2><div class="tw"><table><tr><th>Agreement</th><th>Buyer</th><th>Signed so far</th><th></th></tr>
+    ${ags.filter(a => a.status === 'pending_signature').map(a => html`<tr><td><a href="#/a/${a.id}">${a.number}</a></td><td>${a.buyer.fullName}</td><td>${a.signatures.map(s => html`${badge('signed')} ${s.role} `)} <span class="muted">needs: ${requiredRoles(a, co).join(', ')}</span></td><td class="n">${can('sign-agreement') ? html`<a class="btn s" href="#/sign/${a.id}">Sign</a>` : ''}</td></tr>`)}</table></div></div>
+  <div class="card"><h2>Captured signatures</h2><div class="tw"><table><tr><th>Signature</th><th>Agreement</th><th>Role</th><th>Signer</th><th>Signed at</th><th>Captured by</th><th>Image SHA-256</th></tr>
+    ${sigs.slice(0, 100).map(({ a, s }) => html`<tr><td><img data-file="${s.fileId}" style="height:40px" alt="signature"></td><td><a href="#/a/${a.id}">${a.number}</a></td><td>${s.role}</td><td>${s.name}</td><td>${fmtDT(s.signedAt)}</td><td>${s.capturedBy}</td><td><code>${s.hash.slice(0, 12)}…</code></td></tr>`)}
+    ${sigs.length ? '' : html`<tr><td colspan="7" class="muted">No signatures yet.</td></tr>`}</table></div></div>`);
+  await hydrateImages();
+};
+
+// ----- scanner -----
+const CATS = { signed_agreement: 'Signed physical agreement', payment_evidence: 'Payment evidence', identity: 'Identity document', other: 'Other supporting document' };
+pages.scanner = async preselect => {
+  need('upload-evidence');
+  const ags = (await getAll('agreements')).filter(a => !a.deletedAt && a.status !== 'cancelled').reverse();
+  render(html`<h1>Document Scanner</h1><p class="muted">Capture ID cards, signed paper agreements and receipts with the camera, or add photos/PDFs. Original page images are kept; a combined PDF is generated.</p>
+  <div class="card grid g3"><div><label>Agreement</label><select id="sc-ag"><option value="">— Not linked —</option>${ags.map(a => html`<option value="${a.id}" ${String(a.id) === preselect ? 'selected' : ''}>${a.number} · ${a.buyer.fullName}</option>`)}</select></div>
+    <div><label>Document type</label><select id="sc-cat">${Object.entries(CATS).map(([k, l]) => html`<option value="${k}">${l}</option>`)}</select></div><div><label>Title *</label><input id="sc-title" placeholder="e.g. Signed agreement – paper copy"></div></div>
+  <div class="grid g2"><div class="card"><video id="vid" playsinline muted style="display:none"></video><div id="camoff" class="center muted" style="padding:50px 0;background:#eee;border-radius:8px">Camera is off</div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="cam">Start camera</button><select id="camsel" style="width:auto;display:none"></select><button class="btn g" id="cap" disabled>📸 Capture page</button>
+    <label class="btn o" style="margin:0">Add photos / PDF<input type="file" id="addf" accept="image/*,application/pdf" multiple capture="environment" style="display:none"></label></div>
+    <div class="muted" id="camhint">Camera access needs your permission (and HTTPS when hosted on a website).</div></div>
+  <div class="card"><div class="row"><h2>Pages (<span id="pc">0</span>)</h2><label class="right" style="font-weight:400"><input type="checkbox" id="enh" checked> Improve readability</label></div>
+    <div class="thumbs" id="pages"></div><button class="btn g" id="savescan" style="margin-top:10px;width:100%" disabled>Save as PDF</button><div id="scstat" class="muted"></div></div></div>
+  <div id="cropm" class="modal" style="display:none"><div><h2>Edit page — drag to select the area to keep</h2><canvas id="cropc" style="max-width:100%;touch-action:none;border:1px solid #ccc"></canvas>
+    <div class="row" style="margin-top:8px"><button class="btn o" id="rl">⟲ Rotate</button><button class="btn o" id="rr">⟳ Rotate</button><button class="btn o" id="en">Enhance</button><button class="btn o" id="cx">Close</button><button class="btn g right" id="ca">Apply</button></div></div></div>`);
+  const pagesArr = [], vid = $('#vid'); let stream = null;
+  const draw = () => {
+    $('#pc').textContent = pagesArr.length; $('#savescan').disabled = !pagesArr.length;
+    $('#pages').innerHTML = esc(pagesArr.map((c, i) => html`<div class="thumb"><img src="${c.toDataURL('image/jpeg', 0.5)}" alt="Page ${i + 1}"><div class="row"><b>${i + 1}</b>
+      <button class="btn s o" data-a="l" data-i="${i}" aria-label="Move left">‹</button><button class="btn s o" data-a="e" data-i="${i}">Edit</button><button class="btn s o" data-a="r" data-i="${i}" aria-label="Move right">›</button><button class="btn s d" data-a="d" data-i="${i}" aria-label="Delete">✕</button></div></div>`));
+  };
+  const add = c => { if (pagesArr.length >= 30) return toast('Maximum 30 pages.', true); pagesArr.push($('#enh').checked ? enhance(c) : c); draw(); };
+  stopCamera = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+  async function start(deviceId) {
+    stopCamera();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('This browser cannot use the camera here. Use "Add photos" instead.');
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: deviceId ? { deviceId: { exact: deviceId }, width: { ideal: 3840 }, height: { ideal: 2160 } } : { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); }
+    catch (e) { throw new Error(e.name === 'NotAllowedError' ? 'Camera permission was denied.' : e.name === 'NotFoundError' ? 'No camera found.' : 'Camera error: ' + e.message); }
+    vid.srcObject = stream; await vid.play(); vid.style.display = ''; $('#camoff').style.display = 'none'; $('#cap').disabled = false; $('#cam').textContent = 'Stop camera';
+    const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+    if (cams.length > 1) { const curId = stream.getVideoTracks()[0].getSettings().deviceId; $('#camsel').innerHTML = esc(cams.map((d, i) => html`<option value="${d.deviceId}" ${d.deviceId === curId ? 'selected' : ''}>${d.label || 'Camera ' + (i + 1)}</option>`)); $('#camsel').style.display = ''; }
+  }
+  $('#cam').onclick = () => guard(async () => { if (stream) { stopCamera(); vid.style.display = 'none'; $('#camoff').style.display = ''; $('#cap').disabled = true; $('#cam').textContent = 'Start camera'; } else await start(); });
+  $('#camsel').onchange = () => guard(() => start($('#camsel').value));
+  $('#cap').onclick = () => { if (!vid.videoWidth) return; const r = Math.min(1, 2600 / Math.max(vid.videoWidth, vid.videoHeight)); const c = document.createElement('canvas'); c.width = Math.round(vid.videoWidth * r); c.height = Math.round(vid.videoHeight * r); c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height); add(c); };
+  let pdfUpload = null;
+  $('#addf').onchange = ev => guard(async () => { for (const file of ev.target.files) { await validateUpload(file, 25); if (file.type === 'application/pdf') { pdfUpload = file; $('#scstat').textContent = 'PDF selected: ' + file.name + ' — it will be stored as-is when you save.'; $('#savescan').disabled = false; } else add(await blobToCanvas(file, 2600)); } ev.target.value = ''; });
+  $('#pages').onclick = ev => { const b = ev.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.i, sw = (x, y) => { if (y < 0 || y >= pagesArr.length) return; [pagesArr[x], pagesArr[y]] = [pagesArr[y], pagesArr[x]]; };
+    if (b.dataset.a === 'd') pagesArr.splice(i, 1); if (b.dataset.a === 'l') sw(i, i - 1); if (b.dataset.a === 'r') sw(i, i + 1); if (b.dataset.a === 'e') return editPage(i); draw(); };
+  // crop editor
+  let ed = null, sel = null, drag = null;
+  const cc = $('#cropc'), cx = cc.getContext('2d');
+  const paint = () => { const s = Math.min(1, 820 / ed.width, 520 / ed.height); cc.width = Math.round(ed.width * s); cc.height = Math.round(ed.height * s); cx.drawImage(ed, 0, 0, cc.width, cc.height);
+    if (sel) { cx.fillStyle = 'rgba(0,0,0,.45)'; cx.fillRect(0, 0, cc.width, cc.height); const k = cc.width / ed.width; cx.drawImage(ed, sel.x, sel.y, sel.w, sel.h, sel.x * k, sel.y * k, sel.w * k, sel.h * k); cx.strokeStyle = '#1f5eff'; cx.lineWidth = 2; cx.strokeRect(sel.x * k, sel.y * k, sel.w * k, sel.h * k); } };
+  function editPage(i) { ed = pagesArr[i]; ed.__i = i; sel = null; $('#cropm').style.display = ''; paint(); }
+  const pt = e => { const b = cc.getBoundingClientRect(), k = ed.width / b.width; return { x: Math.max(0, Math.min(ed.width, (e.clientX - b.left) * k)), y: Math.max(0, Math.min(ed.height, (e.clientY - b.top) * k)) }; };
+  cc.onpointerdown = e => { cc.setPointerCapture(e.pointerId); drag = pt(e); sel = null; };
+  cc.onpointermove = e => { if (!drag) return; const p = pt(e); sel = { x: Math.min(drag.x, p.x), y: Math.min(drag.y, p.y), w: Math.abs(p.x - drag.x), h: Math.abs(p.y - drag.y) }; paint(); };
+  cc.onpointerup = () => { drag = null; if (sel && (sel.w < 20 || sel.h < 20)) { sel = null; paint(); } };
+  $('#rl').onclick = () => { const i = ed.__i; ed = rotate(ed, -90); ed.__i = i; sel = null; paint(); };
+  $('#rr').onclick = () => { const i = ed.__i; ed = rotate(ed, 90); ed.__i = i; sel = null; paint(); };
+  $('#en').onclick = () => { enhance(ed); paint(); };
+  $('#cx').onclick = () => { $('#cropm').style.display = 'none'; };
+  $('#ca').onclick = () => { let out = ed; if (sel) { out = document.createElement('canvas'); out.width = Math.round(sel.w); out.height = Math.round(sel.h); out.getContext('2d').drawImage(ed, sel.x, sel.y, sel.w, sel.h, 0, 0, out.width, out.height); } pagesArr[ed.__i] = out; $('#cropm').style.display = 'none'; draw(); };
+  $('#savescan').onclick = () => guard(async () => {
+    const title = $('#sc-title').value.trim(); if (!title) { $('#sc-title').focus(); throw new Error('Please enter a title for the document.'); }
+    const agId = +$('#sc-ag').value || null, cat = $('#sc-cat').value;
+    $('#scstat').textContent = 'Saving…';
+    const pageRecs = []; for (const c of pagesArr) pageRecs.push(await fileRecord(await canvasBlob(c, 'image/jpeg', 0.9), 'scan_page', agId, {}, 'page.jpg'));
+    const pdf = pdfUpload && !pagesArr.length ? pdfUpload : await scanPdf(pagesArr, title);
+    const pdfRec = await fileRecord(pdf, 'scan_pdf', agId, {}, title + '.pdf');
+    const docId = await tx(['files', 'docs', 'audit'], 'readwrite', async os => {
+      const pageIds = []; for (const r of pageRecs) pageIds.push(await reqP(os.files.add(r)));
+      const pdfId = await reqP(os.files.add(pdfRec));
+      const id = await reqP(os.docs.add({ agreementId: agId, category: cat, title, source: pagesArr.length ? 'camera' : 'upload', pdfFileId: pdfId, pageFileIds: pageIds, sha256: pdfRec.sha256, pageCount: pagesArr.length || 1, created: nowIso(), by: ME.name }));
+      await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'scan.stored', agreementId: agId, details: { docId: id, pages: pageIds.length, sha256: pdfRec.sha256 } }));
+      return id;
+    });
+    stopCamera(); toast('Document saved.'); location.hash = '#/doc/' + docId;
+  }, $('#savescan'));
+};
+
+// ----- OCR panel (shared) -----
+async function ocrPanel(target, fileIds, ref) {
+  const all = (await getAll('ocr')).filter(o => o.ref === ref), o = all[all.length - 1];
+  const f = o && o.extracted || {}, c = o && o.corrected || {};
+  target.innerHTML = esc(html`<div class="card"><div class="row"><h2>OCR text extraction</h2>${can('upload-evidence') ? html`<button class="btn s o right" id="runocr">${o ? 'Run OCR again' : 'Run OCR'}</button>` : ''}</div>
+    <div class="alert a-warn">This is text read automatically from the image. It may contain errors and <strong>does not prove identity</strong>. Identity is verified only by a person checking the physical document. (OCR needs an internet connection the first time, to download the OCR engine.)</div>
+    <div id="ocrstat" class="muted"></div>
+    ${!o ? html`<p class="muted">OCR has not been run.</p>` : o.status === 'failed' ? html`<div class="alert a-bad">OCR failed: ${o.error}</div>` : html`
+      <div class="muted">Language ${o.lang} · confidence ${o.confidence != null ? Math.round(o.confidence) + '%' : '—'} · ${fmtDT(o.at)}</div>
+      <div class="grid g2"><div><h3>Machine-extracted (unchanged)</h3><div><b>Names:</b> ${(f.fullNames || []).join(', ') || '—'}</div><div><b>ID numbers:</b> ${(f.idNumbers || []).join(', ') || '—'}</div><div><b>Dates:</b> ${(f.dates || []).join(', ') || '—'}</div>
+        ${f.mrz ? html`<div><b>Passport MRZ:</b> ${f.mrz.documentNumber} (check digit ${f.mrz.checkDigitOk ? 'OK' : 'FAILED'})</div>` : ''}<details><summary>Full text</summary><div class="pre" style="background:#f6f6f6;padding:6px">${o.text}</div></details></div>
+      <div><h3>Human corrections ${o.correctedAt ? html`<span class="muted">by ${o.correctedBy}, ${fmtDT(o.correctedAt)}</span>` : ''}</h3>
+        ${can('correct-ocr') ? html`<form id="ocf" class="grid"><input name="fullName" placeholder="Full name" value="${c.fullName || (f.fullNames || [])[0] || ''}"><input name="idNumber" placeholder="ID number" value="${c.idNumber || (f.idNumbers || [])[0] || ''}">
+          <div class="grid g3"><div><label>Birth</label><input type="date" name="dob" value="${c.dob || ''}"></div><div><label>Issued</label><input type="date" name="issued" value="${c.issued || ''}"></div><div><label>Expiry</label><input type="date" name="expiry" value="${c.expiry || ''}"></div></div>
+          <textarea name="other" placeholder="Other notes">${c.other || ''}</textarea><button class="btn s">Save corrections</button></form>` : html`<div class="pre">${JSON.stringify(c, null, 1)}</div>`}</div></div>`}</div>`);
+  if ($('#runocr')) $('#runocr').onclick = () => guard(async () => {
+    $('#ocrstat').textContent = 'Running OCR… this can take 10–60 seconds.';
+    const rec = { ref, at: nowIso(), by: ME.name };
+    try { const texts = [], confs = []; let lang;
+      for (const id of fileIds) { const file = await getOne('files', id); if (!file.mime.startsWith('image/')) continue; const r = await runOcr(file.blob); texts.push(r.text); confs.push(r.confidence); lang = r.lang; }
+      if (!texts.length) throw new Error('OCR works on images. For an uploaded PDF, scan or photograph the pages instead.');
+      Object.assign(rec, { status: 'completed', text: texts.join('\n\n'), confidence: confs.reduce((x, y) => x + y, 0) / confs.length, lang, extracted: OcrParser.parse(texts.join('\n\n')) });
+    } catch (e) { Object.assign(rec, { status: 'failed', error: e.message }); }
+    await tx(['ocr', 'audit'], 'readwrite', async os => { await reqP(os.ocr.add(rec)); await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'ocr.run', details: { ref, status: rec.status } })); });
+    toast(rec.status === 'completed' ? 'OCR finished.' : 'OCR failed: ' + rec.error, rec.status !== 'completed'); ocrPanel(target, fileIds, ref);
+  }, $('#runocr'));
+  if ($('#ocf')) $('#ocf').onsubmit = ev => { ev.preventDefault(); guard(async () => { need('correct-ocr'); const fm = ev.target;
+    o.corrected = { fullName: fm.fullName.value.trim(), idNumber: fm.idNumber.value.trim(), dob: fm.dob.value, issued: fm.issued.value, expiry: fm.expiry.value, other: fm.other.value.trim() };
+    o.correctedBy = ME.name; o.correctedAt = nowIso();
+    await tx(['ocr', 'audit'], 'readwrite', async os => { await reqP(os.ocr.put(o)); await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'ocr.corrected', details: { ref, corrected: o.corrected } })); });
+    toast('Corrections saved. Machine output is kept unchanged.'); ocrPanel(target, fileIds, ref); }, ev.submitter); };
+}
+
+// ----- identity documents -----
+pages.ids = async () => {
+  const files = (await getAll('files')).filter(f => f.kind === 'id'), ags = new Map((await getAll('agreements')).map(a => [a.id, a]));
+  render(html`<h1>Identity Documents</h1><div class="card row"><label>Filter</label><select id="vf" style="width:auto"><option value="">All</option><option value="unverified">Unverified</option><option value="verified">Verified</option><option value="rejected">Rejected</option></select>
+    <select id="pf" style="width:auto"><option value="">Buyer & seller</option><option value="buyer">Buyer</option><option value="seller">Seller</option></select><input id="qf" placeholder="Search name / agreement" style="max-width:260px"></div><div class="thumbs" id="idl"></div>`);
+  const draw = () => { const v = $('#vf').value, p = $('#pf').value, q = $('#qf').value.toLowerCase();
+    const list = files.filter(f => ags.get(f.agreementId) && !ags.get(f.agreementId).deletedAt && (!v || f.meta.verification === v) && (!p || f.meta.party === p) && (!q || [ags.get(f.agreementId).number, ags.get(f.agreementId)[f.meta.party].fullName].join(' ').toLowerCase().includes(q))).reverse();
+    $('#idl').innerHTML = esc(list.length ? list.map(f => { const a = ags.get(f.agreementId); return html`<a class="thumb" href="#/id/${f.id}" style="color:inherit;text-decoration:none">${f.mime.startsWith('image/') ? html`<img data-file="${f.id}" alt="ID">` : html`<div style="height:110px;display:flex;align-items:center;justify-content:center">📄 PDF</div>`}
+      <b>${a[f.meta.party].fullName}</b><br><span style="text-transform:capitalize">${f.meta.party} · ${f.meta.side}</span><br>${a.number}<br>${badge(f.meta.verification)}</a>`; }) : html`<p class="muted">No identity documents found.</p>`); hydrateImages(); };
+  ['#vf', '#pf'].forEach(s => $(s).onchange = draw); $('#qf').oninput = draw; draw();
+};
+pages.id = async id => {
+  const f = await getOne('files', +id); if (!f || f.kind !== 'id') throw new Error('Document not found.');
+  const a = await getOne('agreements', f.agreementId), owner = a[f.meta.party];
+  await audit('identity_document.viewed', a.id, { fileId: f.id });
+  render(html`<div class="row"><h1>${f.meta.party} ID (${f.meta.side}) — ${owner.fullName}</h1><a class="btn o right" href="#/a/${a.id}">Back to ${a.number}</a></div>
+  <div class="grid g2"><div class="card center">${f.mime.startsWith('image/') ? html`<img data-file="${f.id}" alt="ID document" style="max-width:100%">` : html`<button class="btn" id="openpdf">Open PDF</button>`}
+    <div class="muted" style="margin-top:6px">Uploaded ${fmtDT(f.created)} · ${Math.round(f.size / 1024)} KB · SHA-256 <code>${f.sha256}</code></div><button class="btn s o" id="dl" style="margin-top:6px">Download original</button></div>
+  <div><div class="card"><h2>Human identity verification</h2><p>Status: ${badge(f.meta.verification)} ${f.meta.verifiedBy ? html`<span class="muted">by ${f.meta.verifiedBy}, ${fmtDT(f.meta.verifiedAt)}</span>` : ''}</p>
+    ${f.meta.notes ? html`<p class="pre">${f.meta.notes}</p>` : ''}<div class="muted">Name on record: <b>${owner.fullName}</b> · ID on record: <b>${owner.idNumber}</b></div>
+    ${can('verify-identity') ? html`<form id="vf" style="margin-top:8px"><label>Notes (what was checked, e.g. "original card seen in person, photo matches")</label><textarea name="notes"></textarea>
+      <div class="row" style="margin-top:6px"><button class="btn g" value="verified">Mark verified</button><button class="btn d" value="rejected">Reject</button><button class="btn o" value="unverified">Reset</button></div></form>` : ''}</div>
+    <div id="ocrp"></div></div></div>`);
+  await hydrateImages();
+  $('#dl').onclick = () => download(f.blob, f.name || 'id-document');
+  if ($('#openpdf')) $('#openpdf').onclick = () => openBlob(f.blob);
+  if ($('#vf')) $('#vf').onsubmit = ev => { ev.preventDefault(); guard(async () => { need('verify-identity'); const st = ev.submitter.value, notes = ev.target.notes.value.trim();
+    if (st !== 'unverified' && notes.length < 3) throw new Error('Write what you checked before marking verified or rejected.');
+    const x = await getOne('files', f.id); Object.assign(x.meta, { verification: st, notes, verifiedBy: st === 'unverified' ? null : ME.name, verifiedAt: st === 'unverified' ? null : nowIso() });
+    await tx(['files', 'audit'], 'readwrite', async os => { await reqP(os.files.put(x)); await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'identity_document.' + st, agreementId: a.id, details: { fileId: f.id, notes } })); });
+    toast('Marked ' + st + '.'); route_(); }, ev.submitter); };
+  await ocrPanel($('#ocrp'), [f.id], 'file:' + f.id);
+};
+
+// ----- evidence archive -----
+pages.evidence = async () => {
+  const docs = (await getAll('docs')).reverse(), ags = new Map((await getAll('agreements')).map(a => [a.id, a]));
+  render(html`<div class="row"><h1>Evidence Archive</h1>${can('upload-evidence') ? html`<a class="btn right" href="#/scanner">📷 Scan document</a>` : ''}</div>
+  <div class="card row"><input id="q" placeholder="Title, SHA-256, agreement, buyer" style="max-width:320px"><select id="c" style="width:auto"><option value="">Any type</option>${Object.entries(CATS).map(([k, l]) => html`<option value="${k}">${l}</option>`)}</select></div><div class="card tw" id="el"></div>`);
+  const draw = () => { const q = $('#q').value.toLowerCase(), c = $('#c').value;
+    const list = docs.filter(d => (!c || d.category === c) && (!q || [d.title, d.sha256, ags.get(d.agreementId) && ags.get(d.agreementId).number, ags.get(d.agreementId) && ags.get(d.agreementId).buyer.fullName].join(' ').toLowerCase().includes(q)));
+    $('#el').innerHTML = esc(html`<table><tr><th>Title</th><th>Type</th><th>Agreement</th><th>Pages</th><th>Source</th><th>Stored</th><th>SHA-256</th></tr>
+      ${list.map(d => html`<tr><td><a href="#/doc/${d.id}">${d.title}</a></td><td>${CATS[d.category]}</td><td>${ags.get(d.agreementId) ? html`<a href="#/a/${d.agreementId}">${ags.get(d.agreementId).number}</a>` : '—'}</td><td>${d.pageCount}</td><td>${d.source}</td><td>${d.created.slice(0, 10)}<div class="muted">${d.by}</div></td><td><code>${d.sha256.slice(0, 12)}…</code></td></tr>`)}
+      ${list.length ? '' : html`<tr><td colspan="7" class="muted center">No documents.</td></tr>`}</table>`); };
+  $('#q').oninput = draw; $('#c').onchange = draw; draw();
+};
+pages.doc = async id => {
+  const d = await getOne('docs', +id); if (!d) throw new Error('Document not found.');
+  const pdf = await getOne('files', d.pdfFileId), ok = pdf && await sha256(pdf.blob) === d.sha256, a = d.agreementId && await getOne('agreements', d.agreementId);
+  render(html`<div class="row"><div><h1 style="margin-bottom:0">${d.title}</h1><div class="muted">${CATS[d.category]} · ${d.pageCount} page(s) · ${d.source} · ${fmtDT(d.created)} by ${d.by} ${a ? html`· <a href="#/a/${a.id}">${a.number}</a>` : ''}</div></div>
+    <div class="row right"><button class="btn" id="op">Open / print PDF</button><button class="btn o" id="dl">Download</button></div></div>
+  <div class="alert ${ok ? 'a-ok' : 'a-bad'}">${ok ? '✔ Integrity check passed: the stored PDF still matches its recorded SHA-256.' : '✖ Integrity check FAILED: the stored PDF is missing or does not match its recorded SHA-256.'}<br><code>${d.sha256}</code></div>
+  <div class="grid g2"><div class="thumbs">${d.pageFileIds.map((fid, i) => html`<div class="thumb"><img data-file="${fid}" alt="Page ${i + 1}">Original page ${i + 1}</div>`)}${d.pageFileIds.length ? '' : html`<div class="muted">Uploaded PDF — use “Open / print PDF”.</div>`}</div><div id="ocrp"></div></div>`);
+  await hydrateImages();
+  $('#op').onclick = () => openBlob(pdf.blob); $('#dl').onclick = () => download(pdf.blob, d.title.replace(/[^\w\- ]+/g, '') + '.pdf');
+  await ocrPanel($('#ocrp'), d.pageFileIds, 'doc:' + d.id);
+};
+
+// ----- payments -----
+pages.payments = async () => {
+  const pays = (await getAll('payments')).reverse(), ags = new Map((await getAll('agreements')).map(a => [a.id, a]));
+  const upcoming = []; for (const a of ags.values()) if (!a.deletedAt && ['pending_signature', 'signed'].includes(a.status)) a.schedule.filter(s => s.status !== 'paid').forEach(s => upcoming.push({ a, s }));
+  upcoming.sort((x, y) => x.s.due.localeCompare(y.s.due));
+  render(html`<h1>Payments</h1><div class="grid g2"><div class="card"><div class="row"><h2>Payment history</h2><input id="q" placeholder="Agreement / buyer / reference" class="right" style="max-width:240px"></div><div class="tw" id="pl"></div></div>
+  <div class="card"><h2>Upcoming & overdue deadlines</h2><table>${upcoming.slice(0, 40).map(({ a, s }) => html`<tr style="${isOverdue(s) ? 'background:#fde2df' : ''}"><td><a href="#/a/${a.id}">${a.number}</a><div class="muted">${a.buyer.fullName} · ${s.label}</div></td><td class="n"><b>${money(s.dueCents - s.paidCents)}</b><div class="muted">${s.due}</div></td></tr>`)}
+    ${upcoming.length ? '' : html`<tr><td class="muted">No open installments.</td></tr>`}</table></div></div>`);
+  const draw = () => { const q = $('#q').value.toLowerCase(); const list = pays.filter(p => { const a = ags.get(p.agreementId); return !q || [a.number, a.buyer.fullName, p.reference].join(' ').toLowerCase().includes(q); });
+    $('#pl').innerHTML = esc(html`<table><tr><th>Date</th><th>Agreement</th><th>Buyer</th><th>Method</th><th>Ref</th><th class="n">Amount</th></tr>${list.map(p => { const a = ags.get(p.agreementId); return html`<tr><td>${p.paidOn}</td><td><a href="#/a/${a.id}">${a.number}</a></td><td>${a.buyer.fullName}</td><td>${label(p.method)}</td><td>${p.reference}</td><td class="n">${money(p.amountCents)}</td></tr>`; })}
+      ${list.length ? '' : html`<tr><td colspan="6" class="muted">No payments.</td></tr>`}<tr><th colspan="5" class="n">Total shown</th><th class="n">${money(list.reduce((t, p) => t + p.amountCents, 0))}</th></tr></table>`); };
+  $('#q').oninput = draw; draw();
+};
+
+// ----- reports -----
+pages.reports = async () => {
+  need('view-reports');
+  const co = await settings(), all = (await getAll('agreements')).filter(a => !a.deletedAt), pays = await getAll('payments');
+  render(html`<div class="row"><h1>Reports</h1><button class="btn o right" id="csv">Export CSV</button></div><div class="card row"><div><label>From</label><input type="date" id="from" value="${today().slice(0, 4)}-01-01"></div><div><label>To</label><input type="date" id="to" value="${today()}"></div></div><div id="rep"></div>`);
+  const draw = () => { const from = $('#from').value, to = $('#to').value, ags = all.filter(a => a.date >= from && a.date <= to), ps = pays.filter(p => p.paidOn >= from && p.paidOn <= to);
+    const active = all.filter(a => ['pending_signature', 'signed'].includes(a.status)), od = active.flatMap(a => a.schedule.filter(isOverdue));
+    const sum = (l, k) => l.reduce((t, x) => t + x[k], 0);
+    $('#rep').innerHTML = esc(html`<div class="grid g4">${[['Contract value (excl. cancelled)', sum(ags.filter(a => a.status !== 'cancelled'), 'totalCents')], ['Collected in period', sum(ps, 'amountCents')], ['Outstanding (all active)', sum(active, 'balanceCents')], ['Overdue (' + od.length + ' installments)', od.reduce((t, s) => t + s.dueCents - s.paidCents, 0)]].map(([l, v]) => html`<div class="card stat"><div class="muted">${l}</div><div class="n">${money(v)} <span class="muted">${co.currency}</span></div></div>`)}</div>
+      <div class="grid g2"><div class="card"><h2>By status</h2><table>${['pending_signature', 'signed', 'completed', 'cancelled'].map(s => html`<tr><td>${badge(s)}</td><td class="n">${ags.filter(a => a.status === s).length}</td><td class="n">${money(sum(ags.filter(a => a.status === s), 'totalCents'))}</td></tr>`)}</table></div>
+      <div class="card"><h2>Payments by method</h2><table>${[...new Set(ps.map(p => p.method))].map(m => html`<tr><td>${label(m)}</td><td class="n">${ps.filter(p => p.method === m).length}</td><td class="n">${money(sum(ps.filter(p => p.method === m), 'amountCents'))}</td></tr>`)}${ps.length ? '' : html`<tr><td class="muted">No payments in this period.</td></tr>`}</table></div></div>`); };
+  $('#from').onchange = $('#to').onchange = draw; draw();
+  $('#csv').onclick = () => { const from = $('#from').value, to = $('#to').value, safe = v => { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const rows = [['Agreement number', 'Date', 'Status', 'Buyer', 'Seller', 'Payment type', 'Total', 'Paid', 'Balance', 'Signed at']].concat(all.filter(a => a.date >= from && a.date <= to).map(a => [a.number, a.date, a.status, a.buyer.fullName, a.seller.fullName, a.paymentType, money(a.totalCents), money(a.totalCents - a.balanceCents), money(a.balanceCents), a.signedAt || '']));
+    download(new Blob(['\ufeff' + rows.map(r => r.map(safe).join(',')).join('\r\n')], { type: 'text/csv' }), `agreements-${from}-to-${to}.csv`); };
+};
+
+// ----- users -----
+pages.users = async () => {
+  need('manage-users');
+  const users = await getAll('users');
+  render(html`<h1>Users</h1><div class="card tw"><table><tr><th>Name</th><th>Role</th><th>Status</th><th></th></tr>${users.map(u => html`<tr><td>${u.name}</td><td>${u.role}</td><td>${u.active ? badge('verified').__raw.replace('verified', 'active') : 'deactivated'}</td>
+    <td class="n"><select data-role="${u.id}" style="width:auto">${ROLES.map(r => html`<option ${u.role === r ? 'selected' : ''}>${r}</option>`)}</select> <button class="btn s o" data-act="${u.id}">${u.active ? 'Deactivate' : 'Activate'}</button> <button class="btn s o" data-pin="${u.id}">Reset PIN</button></td></tr>`)}</table></div>
+  <form class="card grid g4" id="uf"><div><label>Name</label><input name="name" required></div><div><label>Role</label><select name="role">${ROLES.map(r => html`<option ${r === 'agent' ? 'selected' : ''}>${r}</option>`)}</select></div><div><label>PIN (min 6)</label><input name="pin" type="password" minlength="6" required></div><div style="align-self:end"><button class="btn">Add user</button></div></form>
+  <div class="card muted"><b>admin</b> – everything · <b>manager</b> – agreements, identity verification, OCR corrections, payments, reports · <b>agent</b> – create agreements, signatures, scanning · <b>viewer</b> – read only. Users are deactivated, never deleted, so the audit trail stays intact.</div>`);
+  const upd = async (id, fn, action) => { const u = await getOne('users', id), before = { role: u.role, active: u.active }; await fn(u);
+    const admins = (await getAll('users')).filter(x => x.id !== u.id && x.role === 'admin' && x.active).length + (u.role === 'admin' && u.active ? 1 : 0);
+    if (!admins) throw new Error('There must be at least one active administrator.');
+    await tx(['users', 'audit'], 'readwrite', async os => { await reqP(os.users.put(u)); await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action, details: { target: u.name, before, after: { role: u.role, active: u.active } } })); }); route_(); };
+  $$('[data-role]').forEach(s => s.onchange = () => guard(() => upd(+s.dataset.role, u => { u.role = s.value; }, 'user.updated')));
+  $$('[data-act]').forEach(b => b.onclick = () => guard(() => upd(+b.dataset.act, u => { u.active = !u.active; }, 'user.updated')));
+  $$('[data-pin]').forEach(b => b.onclick = () => guard(async () => { const p = prompt('New PIN (min 6 characters)'); if (!p) return; if (p.length < 6) throw new Error('PIN too short.'); await upd(+b.dataset.pin, async u => { u.salt = randomHex(16); u.pinHash = await hashPin(p, u.salt); }, 'user.pin_reset'); }));
+  $('#uf').onsubmit = ev => { ev.preventDefault(); guard(async () => { const f = ev.target; if (f.pin.value.length < 6) throw new Error('PIN must be at least 6 characters.'); const salt = randomHex(16);
+    const u = { name: f.name.value.trim(), role: f.role.value, active: true, salt, pinHash: await hashPin(f.pin.value, salt), created: nowIso() };
+    await tx(['users', 'audit'], 'readwrite', async os => { await reqP(os.users.add(u)); await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'user.created', details: { name: u.name, role: u.role } })); });
+    toast('User added.'); route_(); }, ev.submitter); };
+};
+
+// ----- settings -----
+pages.settings = async () => {
+  need('manage-settings');
+  const s = await settings();
+  render(html`<h1>Company Settings</h1><form id="sf" class="card grid g2">
+    <div><label>Company name *</label><input name="companyName" value="${s.companyName}" required></div><div><label>Legal name</label><input name="legalName" value="${s.legalName}"></div>
+    <div><label>Phone</label><input name="phone" value="${s.phone}"></div><div><label>Email</label><input name="email" value="${s.email}"></div>
+    <div><label>Address</label><input name="address" value="${s.address}"></div><div><label>Default signing location</label><input name="location" value="${s.location}"></div>
+    <div><label>Currency</label><input name="currency" value="${s.currency}" maxlength="10"></div><div><label>Witness signature</label><select name="witnessRequired"><option value="0">Optional</option><option value="1" ${s.witnessRequired ? 'selected' : ''}>Required for every agreement</option></select></div>
+    <div><label>OCR language(s) (Tesseract codes, e.g. eng, amh, eng+amh)</label><input name="ocrLang" value="${s.ocrLang || 'eng'}" pattern="[a-z_]{3,10}(\\+[a-z_]{3,10})*"></div>
+    <div><label>Logo (PNG/JPG, max 1 MB)</label><input type="file" name="logo" accept="image/png,image/jpeg">${s.logo ? html`<img src="${s.logo}" alt="logo" style="max-height:50px;margin-top:6px">` : ''}</div>
+    <div style="grid-column:1/-1"><label>Default terms and conditions</label><textarea name="terms" rows="9">${s.terms}</textarea></div>
+    <div><button class="btn">Save settings</button></div></form>
+  <div class="card"><h2>About this single-file edition</h2><p class="muted">All data is kept in this browser's IndexedDB on this device. It survives restarts, but is lost if the browser's site data is cleared, so make regular backups. Another phone that scans the QR code cannot see this data; verification works on this device, or by sharing the signed PDF and its fingerprint. For multi-device, multi-user use with a real MySQL database, deploy the Laravel version.</p></div>`);
+  $('#sf').onsubmit = ev => { ev.preventDefault(); guard(async () => { const f = ev.target, logo = f.logo.files[0];
+    if (!/^[a-z_]{3,10}(\+[a-z_]{3,10})*$/.test(f.ocrLang.value)) throw new Error('Invalid OCR language code.');
+    if (logo) { if (!/^image\/(png|jpeg)$/.test(logo.type) || logo.size > 1048576) throw new Error('Logo must be a PNG or JPG under 1 MB.'); await validateUpload(logo, 1); }
+    const n = Object.assign({}, s, { companyName: f.companyName.value.trim() || 'Company', legalName: f.legalName.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(), address: f.address.value.trim(), location: f.location.value.trim(), currency: f.currency.value.trim() || 'ETB', witnessRequired: f.witnessRequired.value === '1', ocrLang: f.ocrLang.value, terms: f.terms.value.trim() || DEFAULT_TERMS });
+    if (logo) n.logo = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(logo); });
+    await tx(['settings', 'audit'], 'readwrite', async os => { await reqP(os.settings.put(n)); await reqP(os.audit.add({ at: nowIso(), user: ME.name, userId: ME.id, action: 'settings.updated' })); });
+    toast('Settings saved. New agreements use them; signed agreements are not changed.'); route_(); }, ev.submitter); };
+};
+
+// ----- backup & restore (AES-256-GCM, key from password with PBKDF2) -----
+async function deriveKey(password, salt) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 250000 }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+const b64 = buf => { let s = ''; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function makeBackup(password) {
+  const data = {};
+  for (const s of STORES) { data[s] = await getAll(s); if (s === 'files') for (const f of data[s]) { f.blob = { type: f.blob.type, data: b64(await f.blob.arrayBuffer()) }; } }
+  const plain = new TextEncoder().encode(JSON.stringify({ format: 'fams-backup-1', created: nowIso(), data }));
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(password, salt), plain);
+  return new Blob([JSON.stringify({ format: 'fams-encrypted-1', kdf: 'PBKDF2-SHA256-250000', salt: b64(salt), iv: b64(iv), data: b64(ct) })], { type: 'application/json' });
+}
+async function readBackup(text, password) {
+  let env; try { env = JSON.parse(text); } catch (_) { throw new Error('Not a backup file.'); }
+  if (env.format !== 'fams-encrypted-1') throw new Error('Not a backup file from this system.');
+  let plain; try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(env.iv) }, await deriveKey(password, unb64(env.salt)), unb64(env.data)); }
+  catch (_) { throw new Error('Backup could not be decrypted: wrong password or the file was modified.'); }
+  const b = JSON.parse(new TextDecoder().decode(plain)); if (b.format !== 'fams-backup-1') throw new Error('Unsupported backup.');
+  for (const f of b.data.files) { f.blob = new Blob([unb64(f.blob.data)], { type: f.blob.type }); if (await sha256(f.blob) !== f.sha256) throw new Error('Integrity check failed for a stored file (id ' + f.id + ').'); }
+  return b;
+}
+async function restoreBackup(b) {
+  await tx(STORES, 'readwrite', async os => { for (const s of STORES) await reqP(os[s].clear()); for (const s of STORES) for (const r of b.data[s] || []) await reqP(os[s].put(r)); });
+}
+pages.backup = async () => {
+  need('manage-backups');
+  render(html`<h1>Backup & Restore</h1><div class="alert a-info">A backup contains every agreement, file (ID scans, signatures, PDFs, scans, receipts), user and log, encrypted with AES-256-GCM using your backup password. Restore checks the password, the encryption tag and the SHA-256 of every file before replacing anything. Store backups somewhere other than this device, and remember the password: without it a backup cannot be restored.</div>
+  <div class="grid g2"><form id="bf" class="card"><h2>Create backup</h2><label>Backup password (min 8)</label><input type="password" name="p1" minlength="8" required><label style="margin-top:8px">Repeat password</label><input type="password" name="p2" required><br><br><button class="btn">Download encrypted backup</button></form>
+  <form id="rf" class="card"><h2>Restore backup</h2><label>Backup file</label><input type="file" name="file" accept=".json,application/json" required><label style="margin-top:8px">Password</label><input type="password" name="p" required>
+    <label style="margin-top:8px">Type RESTORE to confirm (replaces ALL current data)</label><input name="confirm" autocomplete="off"><br><br><button class="btn d">Restore</button><div class="muted">A safety backup of the current data is downloaded first, using the same password.</div></form></div>`);
+  $('#bf').onsubmit = ev => { ev.preventDefault(); guard(async () => { const f = ev.target; if (f.p1.value.length < 8) throw new Error('Password must be at least 8 characters.'); if (f.p1.value !== f.p2.value) throw new Error('Passwords do not match.');
+    const blob = await makeBackup(f.p1.value); download(blob, `agreements-backup-${today()}-${randomHex(3)}.json`); await audit('backup.created', null, { size: blob.size }); toast('Backup downloaded.'); f.reset(); }, ev.submitter); };
+  $('#rf').onsubmit = ev => { ev.preventDefault(); guard(async () => { const f = ev.target; if (f.confirm.value !== 'RESTORE') throw new Error('Type RESTORE to confirm.');
+    const b = await readBackup(await f.file.files[0].text(), f.p.value);
+    download(await makeBackup(f.p.value), `agreements-pre-restore-${today()}-${randomHex(3)}.json`);
+    await restoreBackup(b); fileUrlCache.clear();
+    const me = (await getAll('users')).find(u => u.name === ME.name && u.role === 'admin' && u.active);
+    if (me) sessionStorage.setItem('fams-user', me.id); else sessionStorage.removeItem('fams-user');
+    await audit('backup.restored', null, { created: b.created }); toast('Backup from ' + fmtDT(b.created) + ' restored.'); location.hash = '#/dashboard'; route_(); }, ev.submitter); };
+};
+
+// ----- public verification page -----
+const mask = n => { const p = String(n || '').trim().split(/\s+/); return p[0] ? [p[0], ...p.slice(1).map(x => x[0] + '.')].join(' ') : '—'; };
+pages.verify = async token => {
+  const co = await settings(), a = /^[a-f0-9]{64}$/.test(token || '') ? (await getAll('agreements')).find(x => x.token === token && !x.deletedAt) : null;
+  let result = 'not_found';
+  if (a) { if (!a.signedFileId) result = a.status === 'cancelled' ? 'cancelled' : 'not_signed'; else { const f = await getOne('files', a.signedFileId); result = !f ? 'file_missing' : (await sha256(f.blob)) === a.signedHash ? (a.status === 'cancelled' ? 'cancelled' : 'valid') : 'hash_mismatch'; } }
+  await tx('verifylog', 'readwrite', os => reqP(os.verifylog.add({ at: nowIso(), agreementId: a ? a.id : null, tokenPrefix: String(token || '').slice(0, 8), result })));
+  const S = { valid: ['a-ok', '✔ Genuine and unaltered', 'This agreement exists, was signed, and the stored signed document matches the fingerprint recorded at signing.'], not_signed: ['a-warn', 'Not signed yet', 'This agreement exists but has not been signed by all parties.'],
+    cancelled: ['a-bad', 'Cancelled', 'This agreement exists but has been cancelled.'], hash_mismatch: ['a-bad', '✖ Integrity warning', 'The stored signed document does not match its recorded fingerprint.'], file_missing: ['a-bad', '✖ Integrity warning', 'The signed document could not be found.'],
+    not_found: ['a-bad', 'No agreement found', 'This code does not match any agreement stored on this device. If you scanned the QR on another phone, ask the company to verify it, or compare the PDF fingerprint.'] }[result];
+  render(html`<div style="max-width:680px;margin:0 auto"><h1 class="center">${co.companyName}<br><span class="muted">Agreement verification</span></h1><div class="alert ${S[0]} center"><h2>${S[1]}</h2>${S[2]}</div>
+  ${a ? html`<div class="card"><table><tr><th>Agreement number</th><td>${a.number}</td></tr><tr><th>Status</th><td>${badge(a.status)}</td></tr><tr><th>Agreement date</th><td>${a.date}</td></tr><tr><th>Signed</th><td>${fmtDT(a.signedAt)}</td></tr>
+    <tr><th>Signatures</th><td>${a.signatures.map(s => s.role).join(', ') || 'none'}</td></tr><tr><th>Buyer</th><td>${mask(a.buyer.fullName)}</td></tr><tr><th>Seller</th><td>${a.seller.companyName || mask(a.seller.fullName)}</td></tr>
+    <tr><th>Total</th><td>${money(a.totalCents)} ${co.currency}</td></tr>${a.signedHash ? html`<tr><th>Signed PDF SHA-256</th><td><code>${a.signedHash}</code></td></tr>` : ''}</table></div>
+    ${a.signedHash ? html`<div class="card"><h2>Check a copy of the PDF</h2><input type="file" id="vfile" accept="application/pdf"><div id="vres" style="margin-top:8px"></div></div>` : ''}` : ''}
+  <p class="center muted">Personal details are partly hidden. Identity documents are never shown here.</p><p class="center"><a href="#/dashboard">Staff sign-in</a></p></div>`);
+  if ($('#vfile')) $('#vfile').onchange = async ev => { const h = await sha256(ev.target.files[0]); const ok = h === a.signedHash, orig = h === a.originalHash;
+    $('#vres').innerHTML = esc(html`<div class="alert ${ok ? 'a-ok' : 'a-bad'}">${ok ? 'Match: this PDF is identical to the signed original.' : orig ? 'This is the unsigned draft, not the signed agreement.' : 'No match: this PDF differs from the signed original. It may have been altered.'}<br><code>${h}</code></div>`);
+    await tx('verifylog', 'readwrite', os => reqP(os.verifylog.add({ at: nowIso(), agreementId: a.id, method: 'file', result: ok ? 'valid' : 'hash_mismatch', submittedHash: h }))); };
+};
+
+// ---------- start ----------
+DB.open().then(route_).catch(e => { $('#view').innerHTML = esc(html`<div class="alert a-bad">This browser cannot open local storage (IndexedDB): ${e.message}. Try Chrome, Edge or Firefox, and not a private window.</div>`); });
+</script>
+</body>
+</html>
