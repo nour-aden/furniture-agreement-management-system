@@ -1,0 +1,1 @@
+{"name":"workshop-management","version":"0.1.0","private":true,"scripts":{"start":"node server.js","hash":"node server.js --hash"},"engines":{"node":">=18"}}
