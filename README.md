@@ -1,1 +1,0 @@
-# furniture-agreement-management-system
