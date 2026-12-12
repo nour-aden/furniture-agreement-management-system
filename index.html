@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alwaax Studio</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b33'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e4d3b3' font-family='sans-serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--navy:#0f1b33;--navy2:#18284a;--beige:#f3ead9;--beige2:#e4d3b3;--gold:#b98d4f;--bg:#faf8f4;--tx:#1b2438;--mut:#6b7488;--bd:#ece6da;--ok:#2f8f5b;--warn:#c9822a;--r:16px;--sh:0 1px 2px rgba(15,27,51,.05),0 6px 20px rgba(15,27,51,.06)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg)}
+h1{font-size:1.5rem;margin:0}h3{margin:0 0 12px;font-size:1.05rem}button,input{font:inherit}a{color:inherit;text-decoration:none}
+.mut{color:var(--mut)}.sm{font-size:.82rem}.ic{width:20px;height:20px;flex:none}
+.logo{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--beige2),var(--gold));color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:1.2rem}.bn{font-weight:700;font-size:1.15rem;letter-spacing:.2px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);background:#fff;padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:600;transition:.15s}.btn:hover{background:var(--beige)}.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy);justify-content:center}.btn.pri:hover{background:var(--navy2)}.btn:disabled{opacity:.6;cursor:wait}
+.seg{display:inline-flex;background:var(--beige);border-radius:10px;padding:3px}.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:700;color:var(--mut)}.seg .on{background:#fff;color:var(--navy);box-shadow:var(--sh)}
+.badge{display:inline-block;background:var(--beige);color:#8a6330;border-radius:99px;padding:3px 10px;font-size:.75rem;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lg{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}.lg-l{background:var(--navy);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}.lg-l h2{font-size:2rem;max-width:380px;line-height:1.25;font-weight:600}.wood{height:90px;border-radius:var(--r);background:repeating-linear-gradient(100deg,var(--beige2) 0 14px,#d6c196 14px 16px,var(--beige) 16px 34px);opacity:.9}
+.lg-r{padding:24px;display:flex;flex-direction:column}.lg-top{text-align:right}.lf{margin:auto;width:100%;max-width:380px;display:flex;flex-direction:column;gap:16px}.lf label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.lf input:not([type=checkbox]){padding:12px 14px;border:1px solid #ddd5c4;border-radius:12px;width:100%;background:#fff}.pw{position:relative;display:block}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;color:var(--mut);padding:6px}.chk{flex-direction:row!important;align-items:center;font-weight:500!important}.err{background:#fdecea;color:#a12a20;padding:10px 12px;border-radius:10px;font-size:.9rem}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.side{background:var(--navy);color:#cfd6e6;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.side .logo{color:#fff;padding:0 8px 28px}.side nav{display:flex;flex-direction:column;gap:4px}
+.side a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;font-weight:500}.side a:hover{background:var(--navy2);color:#fff}.side a.on{background:linear-gradient(90deg,var(--beige2),var(--beige));color:var(--navy);font-weight:700}
+.main{min-width:0}header{display:flex;align-items:center;gap:12px;padding:14px 28px;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}.ht{font-size:1.05rem}.hr{margin-left:auto;display:flex;align-items:center;gap:14px}
+.icb{position:relative;border:0;background:none;cursor:pointer;padding:8px;border-radius:10px;color:var(--tx);display:grid}.icb:hover{background:var(--beige)}.mb{display:none}.dot{position:absolute;top:7px;right:8px;width:8px;height:8px;background:var(--gold);border-radius:50%}
+.nw{position:relative}.dd{position:absolute;right:0;top:46px;width:300px;background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:0 12px 32px rgba(15,27,51,.15);padding:14px;display:flex;flex-direction:column;gap:10px}.nt{display:flex;gap:10px;font-size:.9rem;align-items:flex-start}.nt .ic{color:var(--gold);margin-top:2px}
+.usr{display:flex;align-items:center;gap:10px}.av{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}.un{display:flex;flex-direction:column;line-height:1.2}.un small{color:var(--mut)}
+main{padding:28px;max-width:1300px}.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}.hd p{margin:4px 0 0}
+.card{background:#fff;border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:20px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:20px}.stats .card{margin:0}.stat{display:flex;gap:14px;align-items:center}.num{font-size:1.5rem;font-weight:800}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--beige);color:#8a6330;display:grid;place-items:center;flex:none}.ico.sm{width:34px;height:34px;border-radius:10px}.ico.big{width:64px;height:64px;border-radius:18px}
+.qa{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.qb{display:flex;gap:10px;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:20px}.g2 .card{margin-bottom:20px}.ch{display:flex;justify-content:space-between;align-items:baseline}
+.chart{width:100%;height:auto}.chart .grid{stroke:var(--bd)}.chart .bar{fill:var(--beige2)}.chart .line{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linejoin:round}.chart .tx{font-size:11px;fill:var(--mut);text-anchor:middle}
+.act{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}.act li{display:flex;gap:12px;align-items:flex-start}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th{text-align:left;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}th,td{padding:12px 10px;border-bottom:1px solid var(--bd)}tbody tr:last-child td{border:0}
+.pill{padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700}.pill.progress{background:#e7eefc;color:#2b57b3}.pill.done{background:#e3f4ea;color:var(--ok)}.pill.pending{background:#fbeedb;color:var(--warn)}
+.ph{text-align:center;padding:56px 20px;display:flex;flex-direction:column;align-items:center;gap:12px}.ph p{max-width:420px;margin:0}.ov{display:none}
+@media(max-width:1024px){.g2{grid-template-columns:1fr}}
+@media(max-width:860px){.lg{grid-template-columns:1fr}.lg-l{padding:24px;gap:20px}.lg-l h2{font-size:1.3rem}.wood{display:none}
+ .app{grid-template-columns:1fr}.side{position:fixed;left:0;top:0;width:270px;z-index:20;transform:translateX(-100%);transition:.25s}.open .side{transform:none}.open .ov{display:block;position:fixed;inset:0;background:rgba(15,27,51,.5);z-index:15}
+ .mb{display:grid}header{padding:10px 14px}.un{display:none}main{padding:16px}.hd{flex-direction:column}.dd{position:fixed;left:12px;right:12px;width:auto;top:60px}}
+@media(max-width:420px){.ht{display:none}.hr{gap:6px}}
+.tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tb input,.tb select,.mf input,.mf select,.mf textarea,.su select{padding:11px 12px;border:1px solid #ddd5c4;border-radius:12px;background:#fff;font:inherit;min-height:44px;max-width:100%}.tb input[type=search]{flex:1;min-width:170px}
+.lnk{background:none;border:0;padding:0;color:var(--navy);cursor:pointer;font-weight:600;text-align:left;font:inherit;font-weight:600}.lnk:hover{text-decoration:underline}.lnk.b{font-weight:700}
+table.clk tbody tr{cursor:pointer}table.clk tbody tr:hover{background:var(--bg)}
+.mf label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem;margin-bottom:14px}.mf textarea{resize:vertical}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.fe{color:#a12a20;font-weight:500}
+fieldset.ms{border:1px solid var(--bd);border-radius:12px;margin:0 0 14px;padding:12px}fieldset.ms legend{font-weight:700;padding:0 6px}.mu{margin-bottom:10px}.mu label{margin:0;max-width:140px}
+.mr{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;margin-bottom:8px}.mr input{min-width:0;width:100%}.mr .icb{justify-content:center;font-size:20px}
+.dng{color:#a12a20;border-color:#efc9c5}.dng:hover{background:#fdecea}
+.mo{position:fixed;inset:0;background:rgba(15,27,51,.55);display:grid;place-items:center;z-index:50;padding:16px}.md{background:#fff;border-radius:var(--r);padding:22px;max-width:420px;width:100%}.md .qb{justify-content:flex-end;margin-top:16px}
+.lb{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}.lb img{max-width:100%;max-height:80vh;border-radius:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw}.toast.err{background:#a12a20}.toast.warn{background:var(--warn)}
+.steps{list-style:none;display:flex;padding:0;margin:8px 0 16px;gap:6px}.steps li{flex:1;text-align:center;font-size:.82rem;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:6px}.steps li span{width:30px;height:30px;border-radius:50%;background:var(--beige);display:grid;place-items:center;font-weight:700}.steps li.done span{background:var(--ok);color:#fff}.steps li.cur span{background:var(--navy);color:#fff}.steps li.cur{color:var(--navy);font-weight:700}.steps.x{opacity:.4}
+.su{display:flex;gap:10px;flex-wrap:wrap}.card h3+.su{margin-top:4px}
+dl.dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 20px}.dl dt{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}.dl dd{margin:2px 0 0;white-space:pre-wrap;word-break:break-word}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0}.ig figure{margin:0;position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--beige)}.ig img{width:100%;height:100%;object-fit:cover;display:block}.ig .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(15,27,51,.75);color:#fff;cursor:pointer;font-size:18px}.ig .nb{position:absolute;left:6px;bottom:6px;background:var(--gold);color:#fff;border-radius:99px;padding:1px 8px;font-size:.7rem}.imgb{border:0;padding:0;width:100%;height:100%;cursor:zoom-in;background:none}
+.up{cursor:pointer}.bar-r{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;margin:10px 0}.bt{background:var(--bg);border-radius:99px;height:10px;overflow:hidden}.bt i{display:block;height:100%;background:var(--gold);border-radius:99px}.bt i.completed{background:var(--ok)}.bt i.cancelled{background:#c96a62}
+.pill.in_progress{background:#e7eefc;color:#2b57b3}.pill.completed{background:#e3f4ea;color:var(--ok)}.pill.delivered{background:#e0f1f3;color:#17707f}.pill.cancelled{background:#f8e4e2;color:#a12a20}
+.btn.sm{padding:6px 12px}.hd .lnk{margin-bottom:4px;display:inline-block}
+@media(max-width:700px){.fg{grid-template-columns:1fr}.mr{grid-template-columns:1fr 90px 44px}.bar-r{grid-template-columns:90px 1fr 30px}}
+
+</style></head>
+<body><div id="root"></div>
+<script>
+(()=>{
+// Temporary brand. Phase 2 Settings page will edit this (overrides are read from localStorage 'brand' now, from the DB later).
+const BRAND={name:'Alwaax Studio',tagline:{en:'Custom furniture, crafted with care',so:'Alaab gaar ah, si taxadar leh loo sameeyay'},mark:'A'};
+
+const T={en:{dashboard:'Dashboard',customers:'Customers',orders:'Products & Orders',contracts:'Contracts',payments:'Payments',receipts:'Receipts',reports:'Reports',settings:'Settings',
+welcome:'Welcome back',subtitle:"Here's what's happening in your workshop today.",sample:'Sample data',
+s_customers:'Total Customers',s_orders:'Total Orders',s_progress:'Orders In Progress',s_done:'Completed Orders',s_revenue:'Total Revenue',s_received:'Payments Received',s_due:'Outstanding Balances',
+revenue:'Revenue Overview',last12:'Last 12 months',recent:'Recent Orders',activity:'Recent Activities',quick:'Quick Actions',notifications:'Notifications',
+q_order:'New Order',q_customer:'Add Customer',q_payment:'Record Payment',q_contract:'New Contract',
+c_id:'Order',c_customer:'Customer',c_product:'Product',c_status:'Status',c_amount:'Amount',
+wardrobe:'Wardrobe',bed:'Bed',door:'Door',table:'Table',chair:'Chair',progress:'In Progress',done:'Completed',pending:'Pending',
+act_order:'New order {ref} from {who}',act_pay:'Payment received from {who} for {ref}',act_done:'Order {ref} completed for {who}',ago_m:'{n} min ago',ago_h:'{n} h ago',
+note_due:'Payment for {ref} is overdue',note_ready:'{ref} is ready for delivery',note_stock:'Low stock: oak boards',
+months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+login_title:'Administrator Sign In',login_sub:'Sign in to manage your workshop.',username:'Username',password:'Password',show:'Show password',hide:'Hide password',remember:'Remember me',signin:'Sign In',signing:'Signing in…',
+err_cred:'Incorrect username or password.',err_rate:'Too many attempts. Try again in 15 minutes.',err_net:'Cannot reach the server. Please try again.',logout:'Sign out',menu:'Menu',lang:'Language',
+soon:'Coming in a later phase',ph_desc:'The {name} module is being prepared and will be available in an upcoming phase.',back:'Back to Dashboard',admin:'Administrator',
+ph_brand:'Branding settings (name and logo) will be editable here.'},
+so:{dashboard:'Shaashadda Guud',customers:'Macaamiisha',orders:'Alaabta & Dalabyada',contracts:'Heshiisyada',payments:'Bixinnada',receipts:'Rasiidhada',reports:'Warbixinnada',settings:'Dejinta',
+welcome:'Ku soo dhawaaw',subtitle:'Waa kan wixii maanta ka socda goobtaada shaqada.',sample:'Xog tijaabo ah',
+s_customers:'Wadarta Macaamiisha',s_orders:'Wadarta Dalabyada',s_progress:'Dalabyada Socda',s_done:'Dalabyada Dhammaaday',s_revenue:'Wadarta Dakhliga',s_received:'Lacagta La Helay',s_due:'Haraaga Lagu Leeyahay',
+revenue:'Dulmarka Dakhliga',last12:'12-kii bilood ee la soo dhaafay',recent:'Dalabyadii Ugu Dambeeyay',activity:'Dhaqdhaqaaqyadii Ugu Dambeeyay',quick:'Ficillo Degdeg ah',notifications:'Ogeysiisyada',
+q_order:'Dalab Cusub',q_customer:'Ku Dar Macmiil',q_payment:'Diiwaangeli Bixin',q_contract:'Heshiis Cusub',
+c_id:'Dalab',c_customer:'Macmiil',c_product:'Alaab',c_status:'Xaalad',c_amount:'Qaddar',
+wardrobe:'Armaajo',bed:'Sariir',door:'Albaab',table:'Miis',chair:'Kursi',progress:'Socda',done:'Dhammaaday',pending:'Sugaya',
+act_order:'Dalab cusub {ref} oo ka yimid {who}',act_pay:'Lacag ayaa laga helay {who} ee {ref}',act_done:'Dalabka {ref} ee {who} waa dhammaaday',ago_m:'{n} daqiiqo ka hor',ago_h:'{n} saac ka hor',
+note_due:'Lacagta {ref} waa dib u dhacday',note_ready:'{ref} waa diyaar in la geeyo',note_stock:'Kayd yar: looxyada geedka oak',
+months:['Jan','Feb','Mar','Abr','Maj','Jun','Lul','Ogo','Seb','Okt','Nof','Dis'],
+login_title:'Soo Gelida Maamulaha',login_sub:'Gal si aad u maamusho goobtaada shaqada.',username:'Magaca isticmaalaha',password:'Furaha sirta ah',show:'Muuji furaha',hide:'Qari furaha',remember:'I xasuuso',signin:'Gal',signing:'Waa la gelayaa…',
+err_cred:'Magaca ama furaha sirta ah waa khalad.',err_rate:'Isku day badan. Mar kale isku day 15 daqiiqo gudahood.',err_net:'Server-ka lama gaari karo. Fadlan mar kale isku day.',logout:'Ka bax',menu:'Liiska',lang:'Luqadda',
+soon:'Dhawaan ayaa la heli doonaa',ph_desc:'Qaybta {name} waa la diyaarinayaa, dhawaanna waa la heli doonaa.',back:'Ku laabo Shaashadda Guud',admin:'Maamule',
+ph_brand:'Dejinta summadda (magaca iyo astaanta) halkan ayaa laga bedeli doonaa.'}};
+
+const P2={en:{new_customer:'Add Customer',search:'Search…',sort:'Sort',sort_new:'Newest first',sort_old:'Oldest first',sort_az:'Name A–Z',sort_za:'Name Z–A',sort_due:'Due date (soonest)',
+all_status:'All statuses',all_cat:'All categories',f_name:'Full name',f_phone:'Phone number',f_address:'Address (optional)',f_notes:'Notes (optional)',f_registered:'Registered',th_orders:'Orders',th_expected:'Expected',
+edit:'Edit',delete:'Delete',save:'Save',saving:'Saving…',cancel:'Cancel',retry:'Try again',loading:'Loading…',
+edit_customer:'Edit Customer',customer_orders:'Orders of this customer',no_orders:'No orders yet.',no_results:'Nothing found.',no_customers:'No customers yet. Add your first customer.',no_ord_list:'No orders yet. Create your first order.',
+confirm_del_c:'Delete customer "{name}"? This cannot be undone.',confirm_del_o:'Delete order {name}? Its images will also be deleted.',delete_yes:'Yes, delete',
+v_required:'This field is required.',v_name:'Enter 2–120 characters.',v_phone:'Enter a valid phone number.',v_dup_phone:'A customer with this phone number already exists.',v_long:'Too long.',v_date:'Enter a valid date.',v_date_order:'Expected date cannot be before the order date.',v_choice:'Choose a valid option.',v_number:'Enter valid numbers (0–99999) with a name for each measurement.',view_existing:'View existing customer',
+t_saved:'Saved successfully.',t_deleted:'Deleted.',t_status:'Status updated.',
+err_session:'Your session expired. Please sign in again.',err_db_unreachable:'Cannot reach the database.',err_not_found:'Record not found.',err_has_orders:'This customer has orders and cannot be deleted. Delete the orders first.',err_server:'Something went wrong on the server. Please try again.',err_invalid:'Please correct the highlighted fields.',err_file_big:'Image is larger than 5 MB.',err_file_type:'Only JPG, PNG or WebP images are allowed.',err_img_max:'You can attach at most 8 images.',err_forbidden:'Request blocked.',err_duplicate:'This record already exists.',
+db_setup_title:'Database not connected',db_setup_desc:'Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY as environment variables on your server, then restart it. See the instructions at the top of server.js.',
+edit_order:'Edit Order',choose_customer:'Select a customer',f_category:'Product category',f_product:'Product name',f_desc:'Description',f_measure:'Measurements',f_unit:'Unit',add_measure:'Add measurement',m_label:'Name',m_value:'Value',f_materials:'Materials',f_colors:'Colors',f_instr:'Special instructions',f_odate:'Order date',f_edate:'Expected completion date',
+m_height:'Height',m_width:'Width',m_length:'Length',m_depth:'Depth',m_thickness:'Thickness',m_seat_width:'Seat width',m_seat_depth:'Seat depth',
+other:'Other custom furniture',in_progress:'In Progress',completed:'Completed',delivered:'Delivered',cancelled:'Cancelled',update_status:'Update status',progress_title:'Order progress',
+images:'Design images',add_images:'Add images / take photo',img_hint:'JPG, PNG or WebP, up to 5 MB each, max 8 images.',img_type:'Only JPG, PNG or WebP images are allowed.',img_size:'"{name}" is larger than 5 MB.',img_max:'You can attach at most 8 images.',img_partial:'Order saved, but {n} image(s) failed to upload.',no_images:'No images.',remove:'Remove',img_new:'New',close:'Close',
+rev_phase3:'Available once payments are added',recent_customers:'Recent Customers',by_status:'Orders by Status',note_overdue2:'{ref} is past its expected date',no_notes:'No notifications.'},
+so:{new_customer:'Ku Dar Macmiil',search:'Raadi…',sort:'Kala saar',sort_new:'Ugu cusub',sort_old:'Ugu hore',sort_az:'Magac A–Z',sort_za:'Magac Z–A',sort_due:'Taariikhda dhammaadka (ugu dhow)',
+all_status:'Dhammaan xaaladaha',all_cat:'Dhammaan noocyada',f_name:'Magaca oo buuxa',f_phone:'Lambarka telefoonka',f_address:'Cinwaanka (ikhtiyaari)',f_notes:'Xusuusyo (ikhtiyaari)',f_registered:'La diiwaangeliyey',th_orders:'Dalabyada',th_expected:'La filayo',
+edit:'Wax ka beddel',delete:'Tirtir',save:'Kaydi',saving:'Waa la kaydinayaa…',cancel:'Jooji',retry:'Isku day mar kale',loading:'Waa la soo rarayaa…',
+edit_customer:'Wax ka beddel Macmiilka',customer_orders:'Dalabyada macmiilkan',no_orders:'Weli dalab ma jiro.',no_results:'Wax lama helin.',no_customers:'Weli macmiil ma jiro. Ku dar macmiilkaaga ugu horreeya.',no_ord_list:'Weli dalab ma jiro. Samee dalabkaaga ugu horreeya.',
+confirm_del_c:'Ma tirtirtaa macmiilka "{name}"? Tan dib looma soo celin karo.',confirm_del_o:'Ma tirtirtaa dalabka {name}? Sawirradiisana waa la tirtirayaa.',delete_yes:'Haa, tirtir',
+v_required:'Goobtan waa lagama maarmaan.',v_name:'Geli 2–120 xaraf.',v_phone:'Geli lambar telefoon oo sax ah.',v_dup_phone:'Macmiil leh lambarkan telefoonka hore ayuu u jiray.',v_long:'Aad buu u dheer yahay.',v_date:'Geli taariikh sax ah.',v_date_order:'Taariikhda la filayo ma ahaan karto mid ka hor taariikhda dalabka.',v_choice:'Dooro doorasho sax ah.',v_number:'Geli lambarro sax ah (0–99999) iyo magac cabbir kasta.',view_existing:'Fiiri macmiilka jira',
+t_saved:'Si guul leh ayaa loo kaydiyey.',t_deleted:'Waa la tirtiray.',t_status:'Xaaladda waa la cusboonaysiiyey.',
+err_session:'Fadhigaagii wuu dhacay. Fadlan mar kale gal.',err_db_unreachable:'Xogta lama gaari karo.',err_not_found:'Diiwaanka lama helin.',err_has_orders:'Macmiilkan wuxuu leeyahay dalabyo lamana tirtiri karo. Marka hore tirtir dalabyada.',err_server:'Khalad ayaa ka dhacay server-ka. Fadlan mar kale isku day.',err_invalid:'Fadlan sax goobaha la muujiyey.',err_file_big:'Sawirku wuu ka weyn yahay 5 MB.',err_file_type:'Kaliya sawirrada JPG, PNG ama WebP ayaa la ogol yahay.',err_img_max:'Ugu badnaan 8 sawir ayaad ku dari kartaa.',err_forbidden:'Codsiga waa la xannibay.',err_duplicate:'Diiwaankan hore ayuu u jiray.',
+db_setup_title:'Xogta lama xiriirin',db_setup_desc:'Ku dar SUPABASE_URL iyo SUPABASE_SERVICE_ROLE_KEY sida environment variables server-kaaga, kadibna dib u bilow. Eeg tilmaamaha ku yaal bilowga server.js.',
+edit_order:'Wax ka beddel Dalabka',choose_customer:'Dooro macmiil',f_category:'Nooca alaabta',f_product:'Magaca alaabta',f_desc:'Faahfaahin',f_measure:'Cabbirrada',f_unit:'Cutubka',add_measure:'Ku dar cabbir',m_label:'Magac',m_value:'Qiimo',f_materials:'Alaabta la isticmaalayo',f_colors:'Midabada',f_instr:'Tilmaamo gaar ah',f_odate:'Taariikhda dalabka',f_edate:'Taariikhda la filayo in la dhammeeyo',
+m_height:'Sarreynta',m_width:'Ballaca',m_length:'Dhererka',m_depth:'Qotada',m_thickness:'Dhumucda',m_seat_width:'Ballaca fadhiga',m_seat_depth:'Qotada fadhiga',
+other:'Alaab kale oo gaar ah',in_progress:'Socda',completed:'Dhammaaday',delivered:'La geeyay',cancelled:'La joojiyey',update_status:'Cusboonaysii xaaladda',progress_title:'Horumarka dalabka',
+images:'Sawirrada naqshadda',add_images:'Ku dar sawirro / sawir qaad',img_hint:'JPG, PNG ama WebP, ilaa 5 MB mid kasta, ugu badnaan 8 sawir.',img_type:'Kaliya sawirrada JPG, PNG ama WebP ayaa la ogol yahay.',img_size:'"{name}" wuu ka weyn yahay 5 MB.',img_max:'Ugu badnaan 8 sawir ayaad ku dari kartaa.',img_partial:'Dalabka waa la kaydiyey, laakiin {n} sawir ma soo bixin.',no_images:'Sawir ma jiro.',remove:'Ka saar',img_new:'Cusub',close:'Xir',
+rev_phase3:'Waxay diyaar noqonaysaa marka bixinnada la daro',recent_customers:'Macaamiishii Ugu Dambeeyay',by_status:'Dalabyada Xaaladda ahaan',note_overdue2:'{ref} waa ka dambeeyey taariikhda la filayay',no_notes:'Ogeysiis ma jiro.'}};
+Object.assign(T.en,P2.en);Object.assign(T.so,P2.so);T.so.wardrobe='Ganjeel';
+
+const ls=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}};
+const jp=s=>{try{return JSON.parse(s)}catch{return{}}};
+const brand={...BRAND,...jp(ls('brand','{}'))};
+const st={lang:ls('lang','en')==='so'?'so':'en',auth:false,route:'dashboard',menu:false,notif:false,pw:false,err:'',busy:false,user:''};
+const t=(k,v={})=>(T[st.lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P={grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',box:'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8',card:'M2 5h20v14H2zM2 10h20',receipt:'M5 2v20l3-2 2 2 2-2 2 2 2-2 3 2V2zM9 7h6M9 11h6',chart:'M3 3v18h18M7 15l4-4 3 3 5-6',cog:'M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4',bell:'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',menu:'M3 6h18M3 12h18M3 18h18',out:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',plus:'M12 5v14M5 12h14',eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',eyeoff:'M17.9 17.9A10.9 10.9 0 0 1 12 20c-7 0-11-8-11-8a18 18 0 0 1 5-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18 18 0 0 1-2.2 3.2M1 1l22 22',dollar:'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',check:'M20 6L9 17l-5-5',alert:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const NAV=[['dashboard','grid'],['customers','users'],['orders','box'],['contracts','file'],['payments','card'],['receipts','receipt'],['reports','chart'],['settings','cog']];
+const money=n=>new Intl.NumberFormat(st.lang==='so'?'so-SO':'en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const logo=()=>`<div class="logo"><span class="mark">${esc(brand.mark)}</span><span class="bn">${esc(brand.name)}</span></div>`;
+const langSw=()=>`<div class="seg" role="group" aria-label="${t('lang')}">${['en','so'].map(l=>`<button data-lang="${l}" class="${st.lang===l?'on':''}" aria-pressed="${st.lang===l}">${l.toUpperCase()}</button>`).join('')}</div>`;
+
+function login(){return `<div class="lg"><section class="lg-l">${logo()}<h2>${esc(brand.tagline[st.lang])}</h2><div class="wood"></div></section>
+<section class="lg-r"><div class="lg-top">${langSw()}</div><form id="lf" class="lf" autocomplete="on"><h1>${t('login_title')}</h1><p class="mut">${t('login_sub')}</p>
+<label>${t('username')}<input id="u" name="username" autocomplete="username" required autofocus></label>
+<label>${t('password')}<span class="pw"><input id="p" name="password" type="${st.pw?'text':'password'}" autocomplete="current-password" required><button type="button" data-act="pw" aria-label="${t(st.pw?'hide':'show')}">${ic(st.pw?'eyeoff':'eye')}</button></span></label>
+<label class="chk"><input type="checkbox" id="r"> ${t('remember')}</label>
+${st.err?`<div class="err" role="alert">${t(st.err)}</div>`:''}
+<button class="btn pri" ${st.busy?'disabled':''}>${t(st.busy?'signing':'signin')}</button></form></section></div>`}
+
+function ph(r){const n=t(r);return `<div class="card ph"><span class="ico big">${ic(NAV.find(x=>x[0]===r)[1])}</span><h1>${n}</h1><span class="badge">${t('soon')}</span><p class="mut">${t('ph_desc',{name:n})}</p>${r==='settings'?`<p class="mut">${t('ph_brand')}</p>`:''}<button class="btn pri" data-go="dashboard">${t('back')}</button></div>`}
+
+function shell(){return `<div class="app ${st.menu?'open':''}"><aside class="side">${logo()}<nav>${NAV.map(([r,i])=>`<a href="#/${r}" data-go="${r}" class="${st.route===r?'on':''}" ${st.route===r?'aria-current="page"':''}>${ic(i)}<span>${t(r)}</span></a>`).join('')}</nav></aside><div class="ov" data-act="menu"></div>
+<div class="main"><header><button class="icb mb" data-act="menu" aria-label="${t('menu')}">${ic('menu')}</button><b class="ht">${t(st.route)}</b><div class="hr">${langSw()}
+<div class="nw"><button class="icb" data-act="notif" aria-label="${t('notifications')}">${ic('bell')}${noteCount()?'<i class="dot"></i>':''}</button>${st.notif?`<div class="dd">${notesHtml()}</div>`:''}</div>
+<div class="usr"><span class="av">${esc(st.user[0]||'A').toUpperCase()}</span><span class="un"><b>${esc(st.user)}</b><small>${t('admin')}</small></span><button class="icb" data-act="logout" aria-label="${t('logout')}" title="${t('logout')}">${ic('out')}</button></div></div></header>
+<main>${st.route==='dashboard'?dashView():has(st.route)?view(st.route):ph(st.route)}</main></div></div>`}
+
+function render(){const u=document.getElementById('u')?.value,w=document.getElementById('p')?.value,r=document.getElementById('r')?.checked;
+ document.documentElement.lang=st.lang;document.title=brand.name;const ae=document.activeElement,fid=ae&&ae.id,ss=ae&&ae.selectionStart,se=ae&&ae.selectionEnd;document.getElementById('root').innerHTML=st.auth?shell():login();if(fid){const n=document.getElementById(fid);if(n&&n!==ae){n.focus();try{if(ss!=null)n.setSelectionRange(ss,se)}catch{}}}
+ if(!st.auth){if(u)document.getElementById('u').value=u;if(w)document.getElementById('p').value=w;if(r)document.getElementById('r').checked=true}}
+const go=r=>{if(NAV.some(n=>n[0]===r)){st.route=r;st.menu=false;st.notif=false;enter(r);if(location.hash!=='#/'+r)history.replaceState(null,'','#/'+r);render();scrollTo(0,0)}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-go],[data-lang],[data-act]');
+ if(!e.target.closest('.nw')&&st.notif){st.notif=false;render()}
+ if(!el)return;const d=el.dataset;
+ if(d.go){e.preventDefault();go(d.go)}
+ else if(d.lang){st.lang=d.lang;try{localStorage.setItem('lang',d.lang)}catch{}render()}
+ else if(d.act==='menu'){st.menu=!st.menu;render()}
+ else if(d.act==='notif'){st.notif=!st.notif;render()}
+ else if(d.act==='pw'){st.pw=!st.pw;const v=document.getElementById('p').value;render();document.getElementById('p').value=v}
+ else if(d.act==='logout'){fetch('/api/logout',{method:'POST'}).finally(()=>{st.auth=false;st.err='';reset();render()})}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();
+ const body={username:u.value.trim(),password:p.value,remember:r.checked};st.busy=true;st.err='';render();
+ try{const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await res.json();
+  if(res.ok){st.auth=true;st.user=j.user.name;go(location.hash.slice(2)||'dashboard')}else st.err=res.status===429?'err_rate':'err_cred'}
+ catch{st.err='err_net'}st.busy=false;render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(st.notif||st.menu)){st.notif=st.menu=false;render()}});
+addEventListener('hashchange',()=>st.auth&&go(location.hash.slice(2)));
+st.route=NAV.some(n=>n[0]===location.hash.slice(2))?location.hash.slice(2):'dashboard';
+fetch('/api/me').then(r=>r.ok?r.json():null).then(j=>{if(j){st.auth=true;st.user=j.user.name;enter(st.route)}}).catch(()=>{}).finally(render);
+
+addEventListener('session-expired',()=>{if(st.auth){st.auth=false;st.err='';reset();render()}});
+
+/* ===== Phase 2: Customers & Orders. The browser only talks to this site's /api; Supabase is reached by server.js only. ===== */
+async function api(method,url,body,blob){const o={method,headers:{}};if(blob){o.body=blob;o.headers['Content-Type']=blob.type}else if(body!==undefined){o.body=JSON.stringify(body);o.headers['Content-Type']='application/json'}
+ let r;try{r=await fetch(url,o)}catch{throw{code:'net'}}
+ let j=null;try{j=await r.json()}catch{}
+ if(r.status===401){window.dispatchEvent(new Event('session-expired'));throw{code:'session'}}
+ if(!r.ok)throw{code:(j&&j.error)||'server',fields:j&&j.fields,extra:j};return j}
+const CATS=['wardrobe','bed','door','table','chair','other'],STAT=['pending','in_progress','completed','delivered','cancelled'],STEPS=['pending','in_progress','completed','delivered'];
+const MK={wardrobe:['height','width','depth'],bed:['length','width','height'],door:['height','width','thickness'],table:['length','width','height'],chair:['height','seat_width','seat_depth'],other:['height','width','length','depth']};
+const KNOWN=[...new Set(Object.values(MK).flat())],OKT=['image/jpeg','image/png','image/webp'],MAXB=5*1024*1024,MAXN=8;
+const M={route:'',v:'list',id:null,data:null,list:[],custs:[],loading:false,err:'',q:'',sort:'created_at:desc',status:'',cat:'',form:{},errs:{},dup:null,files:[],del:[],busy:false,toast:null,confirm:null,light:null,s2:'',tk:0};
+const D={d:null,err:'',loading:false};
+const has=r=>r==='customers'||r==='orders';
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fd=d=>d?new Date(d.length===10?d+'T00:00:00':d).toLocaleDateString(st.lang==='so'?'so-SO':'en-GB',{year:'numeric',month:'short',day:'numeric'}):'—';
+const badge=s=>`<span class="pill ${s}">${t(s)}</span>`;
+const ek=c=>T.en['err_'+c]?'err_'+c:'err_server';
+let tt;function toast(msg,type='ok'){M.toast={msg,type};render();clearTimeout(tt);tt=setTimeout(()=>{M.toast=null;render()},4500)}
+const toastHtml=()=>M.toast?`<div class="toast ${M.toast.type}" role="status">${esc(M.toast.msg)}</div>`:'';
+const preset=c=>MK[c].map(k=>({label:k,value:'',custom:false}));
+const blank=r=>r==='customers'?{full_name:'',phone:'',address:'',notes:''}:{customer_id:'',category:'wardrobe',product_name:'',description:'',m:preset('wardrobe'),measure_unit:'cm',materials:'',colors:'',instructions:'',order_date:today(),expected_date:''};
+function clearFiles(){M.files.forEach(p=>URL.revokeObjectURL(p.url));M.files=[];M.del=[]}
+async function boot(){D.loading=true;try{D.d=await api('GET','/api/dashboard');D.err=''}catch(e){D.d=null;D.err=e.code}D.loading=false;render()}
+const reset=()=>{D.d=null;D.err='';M.route='';M.data=null};
+function enter(r){M.route=r;M.v='list';M.id=null;M.data=null;M.list=[];M.q='';M.status='';M.cat='';M.sort='created_at:desc';M.err='';M.confirm=null;M.light=null;M.form={};M.errs={};clearFiles();
+ if(r==='dashboard'||(!D.d&&!D.loading))boot();if(has(r))load()}
+function openV(r,v,id=null){st.route=r;st.menu=false;st.notif=false;history.replaceState(null,'','#/'+r);M.route=r;M.v=v;M.id=id;M.data=null;M.err='';M.errs={};M.dup=null;M.confirm=null;M.light=null;clearFiles();M.form=v==='form'?blank(r):{};scrollTo(0,0);if(!D.d&&!D.loading)boot();load()}
+function fillForm(r){if(M.route==='customers'){const c=r.customer;M.form={full_name:c.full_name,phone:c.phone,address:c.address||'',notes:c.notes||''}}
+ else{const o=r.order,m=(o.measurements||[]).map(x=>({label:x.label,value:String(x.value),custom:!KNOWN.includes(x.label)}));
+  M.form={customer_id:o.customer_id,category:o.category,product_name:o.product_name,description:o.description||'',m:m.length?m:preset(o.category),measure_unit:o.measure_unit,materials:o.materials||'',colors:o.colors||'',instructions:o.instructions||'',order_date:o.order_date,expected_date:o.expected_date||''}}}
+async function load(){const k=++M.tk;M.loading=true;M.err='';render();
+ try{let r;
+  if(M.v==='list'){const p=new URLSearchParams({q:M.q,sort:M.sort});if(M.route==='orders'){if(M.status)p.set('status',M.status);if(M.cat)p.set('category',M.cat)}r=await api('GET',`/api/${M.route}?${p}`);if(k===M.tk)M.list=r.items}
+  else if(M.v==='detail'){r=await api('GET',`/api/${M.route}/${M.id}`);if(k===M.tk){M.data=r;M.s2=r.order?r.order.status:''}}
+  else{if(M.route==='orders'){r=await api('GET','/api/customers?sort=full_name:asc');if(k===M.tk)M.custs=r.items}
+   if(M.id){r=await api('GET',`/api/${M.route}/${M.id}`);if(k===M.tk){M.data=r;fillForm(r)}}}
+ }catch(e){if(k===M.tk&&e.code!=='session')M.err=e.code}
+ if(k===M.tk){M.loading=false;render()}}
+async function submit(){if(M.busy)return;const f=M.form,isC=M.route==='customers';
+ const payload=isC?{full_name:f.full_name,phone:f.phone,address:f.address,notes:f.notes}:{customer_id:f.customer_id,category:f.category,product_name:f.product_name||(f.category==='other'?'':t(f.category)),description:f.description,measurements:f.m.map(r=>({label:r.label,value:r.value})),measure_unit:f.measure_unit,materials:f.materials,colors:f.colors,instructions:f.instructions,order_date:f.order_date,expected_date:f.expected_date};
+ M.busy=true;M.errs={};M.dup=null;render();
+ try{const res=await api(M.id?'PUT':'POST',`/api/${M.route}${M.id?'/'+M.id:''}`,payload),id=res.item.id;let fails=0;
+  if(!isC){for(const x of M.del){try{await api('DELETE','/api/images/'+x)}catch{fails++}}
+   for(const p of M.files){try{await api('POST',`/api/orders/${id}/images?name=${encodeURIComponent(p.file.name)}`,undefined,p.file)}catch{fails++}}}
+  M.busy=false;boot();openV(M.route,'detail',id);toast(fails?t('img_partial',{n:fails}):t('t_saved'),fails?'warn':'ok')
+ }catch(e){M.busy=false;if(e.fields){M.errs=e.fields;M.dup=(e.extra&&e.extra.existing)||null;toast(t('err_invalid'),'err')}else if(e.code!=='session'){toast(t(ek(e.code)),'err')}else render()}}
+async function doDelete(){const c=M.confirm;M.busy=true;render();
+ try{await api('DELETE',`/api/${c.kind==='c'?'customers':'orders'}/${c.id}`);M.confirm=null;M.busy=false;boot();openV(M.route,'list');toast(t('t_deleted'))}
+ catch(e){M.confirm=null;M.busy=false;if(e.code!=='session')toast(t(ek(e.code)),'err');else render()}}
+async function setStatus(){M.busy=true;render();
+ try{await api('PATCH',`/api/orders/${M.id}/status`,{status:M.s2});M.busy=false;boot();await load();toast(t('t_status'))}
+ catch(e){M.busy=false;if(e.code!=='session')toast(t(ek(e.code)),'err');else render()}}
+function addFiles(list){const keep=((M.data&&M.data.images)||[]).filter(i=>!M.del.includes(i.id)).length;
+ for(const file of list){if(!OKT.includes(file.type)){toast(t('img_type'),'err');continue}if(file.size>MAXB){toast(t('img_size',{name:file.name}),'err');continue}
+  if(keep+M.files.length>=MAXN){toast(t('img_max'),'err');break}M.files.push({file,url:URL.createObjectURL(file)})}render()}
+function act(a,d){switch(a){
+ case 'list':openV(M.route,'list');break;
+ case 'back':M.id&&M.v==='form'?openV(M.route,'detail',M.id):openV(M.route,'list');break;
+ case 'retry':load();break;
+ case 'c-new':openV('customers','form');break;
+ case 'c-view':openV('customers','detail',d.id);break;
+ case 'c-edit':openV('customers','form',M.id);break;
+ case 'c-del':M.confirm={kind:'c',id:M.id,name:M.data.customer.full_name};render();break;
+ case 'o-new':openV('orders','form');if(d.cid)M.form.customer_id=d.cid;break;
+ case 'o-view':openV('orders','detail',d.id);break;
+ case 'o-edit':openV('orders','form',M.id);break;
+ case 'o-del':M.confirm={kind:'o',id:M.id,name:M.data.order.order_number};render();break;
+ case 'no':M.confirm=null;render();break;
+ case 'yes':doDelete();break;
+ case 'status':setStatus();break;
+ case 'addrow':M.form.m.push({label:'',value:'',custom:true});render();break;
+ case 'delrow':M.form.m.splice(+d.i,1);render();break;
+ case 'rmfile':URL.revokeObjectURL(M.files[+d.i].url);M.files.splice(+d.i,1);render();break;
+ case 'rmimg':M.del.push(d.id);render();break;
+ case 'light':M.light=d.id;render();break;
+ case 'unlight':M.light=null;render();break}}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-m]');if(!el||!st.auth)return;if(el.dataset.m==='unlight'&&e.target.tagName==='IMG')return;act(el.dataset.m,el.dataset)});
+document.addEventListener('submit',e=>{if(e.target.classList.contains('mf')){e.preventDefault();submit()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(M.confirm||M.light)){M.confirm=null;M.light=null;render()}});
+function onField(e){const x=e.target,d=x.dataset||{};if(!st.auth||!M.route)return;
+ if((e.type==='change')!==(x.tagName==='SELECT'))return;
+ if(d.ml!==undefined){const r=M.form.m[+d.ml];r.label=x.value;r.custom=true;return}
+ if(d.mv!==undefined){M.form.m[+d.mv].value=x.value;return}
+ if(!d.f)return;const k=d.f;
+ if(M.v==='list'){M[k]=x.value;if(k==='q'){clearTimeout(M.tq);M.tq=setTimeout(load,300)}else load();return}
+ if(M.v==='detail'){if(k==='s2'){M.s2=x.value;render()}return}
+ M.form[k]=x.value;
+ if(k==='category'){const f=M.form;if(f.m.every(r=>!String(r.value).trim()))f.m=preset(f.category);render()}}
+document.addEventListener('input',onField);
+document.addEventListener('change',e=>{if(e.target.id==='imgs'){addFiles([...e.target.files]);e.target.value=''}else onField(e)});
+
+/* ---- views ---- */
+const setup=()=>`<div class="card ph"><span class="ico big">${ic('alert')}</span><h1>${t('db_setup_title')}</h1><p class="mut">${t('db_setup_desc')}</p></div>`;
+const errCard=c=>c==='db_not_configured'?setup():`<div class="card ph"><span class="ico big">${ic('alert')}</span><p>${t(ek(c))}</p><button class="btn pri" data-m="retry">${t('retry')}</button></div>`;
+const loadingP=()=>`<p class="mut">${t('loading')}</p>`;
+const fe=k=>M.errs[k]?`<small class="fe">${t(M.errs[k])}${k==='phone'&&M.dup?` <button type="button" class="lnk" data-m="c-view" data-id="${M.dup.id}">${t('view_existing')}: ${esc(M.dup.full_name)}</button>`:''}</small>`:'';
+const inp=(k,lb,o={})=>`<label>${t(lb)}<input id="f_${k}" data-f="${k}" value="${esc(M.form[k]??'')}"${o.type?` type="${o.type}"`:''}${o.max?` maxlength="${o.max}"`:''}${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.mode?` inputmode="${o.mode}"`:''}${o.ac?` autocomplete="${o.ac}"`:''}>${fe(k)}</label>`;
+const ta=(k,lb,max)=>`<label>${t(lb)}<textarea id="f_${k}" data-f="${k}" rows="3" maxlength="${max}">${esc(M.form[k]??'')}</textarea>${fe(k)}</label>`;
+const dr=(k,v)=>v?`<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`:'';
+const so=a=>a.map(([v,k])=>`<option value="${v}"${M.sort===v?' selected':''}>${t(k)}</option>`).join('');
+const opts=(arr,cur,all)=>(all?`<option value="">${t(all)}</option>`:'')+arr.map(s=>`<option value="${s}"${cur===s?' selected':''}>${t(s)}</option>`).join('');
+const tbl=(rows,empty,fn)=>M.err?errCard(M.err):M.loading&&!rows.length?loadingP():!rows.length?`<p class="mut">${t(empty)}</p>`:fn(rows);
+const cRows=rs=>`<div class="tw"><table class="clk"><thead><tr><th>${t('f_name')}</th><th>${t('f_phone')}</th><th>${t('th_orders')}</th><th>${t('f_registered')}</th></tr></thead><tbody>${rs.map(c=>`<tr data-m="c-view" data-id="${c.id}"><td><button class="lnk b" data-m="c-view" data-id="${c.id}">${esc(c.full_name)}</button></td><td>${esc(c.phone)}</td><td>${c.order_count}</td><td>${fd(c.created_at)}</td></tr>`).join('')}</tbody></table></div>`;
+const oRows=(rs,cust=true)=>`<div class="tw"><table class="clk"><thead><tr><th>${t('c_id')}</th>${cust?`<th>${t('c_customer')}</th>`:''}<th>${t('c_product')}</th><th>${t('c_status')}</th><th>${t('th_expected')}</th></tr></thead><tbody>${rs.map(o=>`<tr data-m="o-view" data-id="${o.id}"><td><button class="lnk b" data-m="o-view" data-id="${o.id}">${esc(o.order_number)}</button></td>${cust?`<td>${esc((o.customers&&o.customers.full_name)||'—')}</td>`:''}<td>${esc(o.product_name)}</td><td>${badge(o.status)}</td><td>${fd(o.expected_date)}</td></tr>`).join('')}</tbody></table></div>`;
+const head=(title,btn)=>`<div class="hd"><h1>${title}</h1>${btn||''}</div>`;
+const back=(label)=>`<button class="lnk" data-m="list">← ${label}</button>`;
+
+function cList(){return head(t('customers'),`<button class="btn pri" data-m="c-new">${ic('plus')}${t('new_customer')}</button>`)+
+ `<div class="card"><div class="tb"><input id="q" data-f="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(M.q)}"><select id="sort" data-f="sort" aria-label="${t('sort')}">${so([['created_at:desc','sort_new'],['created_at:asc','sort_old'],['full_name:asc','sort_az'],['full_name:desc','sort_za']])}</select></div>${tbl(M.list,M.q?'no_results':'no_customers',cRows)}</div>`}
+function cDetail(){const c=M.data&&M.data.customer;if(!c)return M.err?errCard(M.err):loadingP();
+ return `<div class="hd"><div>${back(t('customers'))}<h1>${esc(c.full_name)}</h1></div><div class="qb"><button class="btn" data-m="c-edit">${t('edit')}</button><button class="btn dng" data-m="c-del">${t('delete')}</button></div></div>
+ <div class="card"><dl class="dl">${dr('f_phone',c.phone)}${dr('f_address',c.address)}${dr('f_notes',c.notes)}<div><dt>${t('f_registered')}</dt><dd>${fd(c.created_at)}</dd></div></dl></div>
+ <div class="card"><div class="ch"><h3>${t('customer_orders')}</h3><button class="btn sm" data-m="o-new" data-cid="${c.id}">${ic('plus')}${t('q_order')}</button></div>${M.data.orders.length?oRows(M.data.orders,false):`<p class="mut">${t('no_orders')}</p>`}</div>`}
+function cForm(){const edit=!!M.id;if(edit&&M.loading&&!M.data)return loadingP();
+ return `<div class="hd"><div><button class="lnk" data-m="back">← ${t(edit?'cancel':'customers')}</button><h1>${t(edit?'edit_customer':'new_customer')}</h1></div></div>
+ <form class="mf card" novalidate>${M.err?errCard(M.err):''}<div class="fg">${inp('full_name','f_name',{max:120,ac:'off'})}${inp('phone','f_phone',{max:30,mode:'tel',ac:'off'})}</div>${inp('address','f_address',{max:300})}${ta('notes','f_notes',2000)}
+ <div class="qb"><button class="btn pri" ${M.busy?'disabled':''}>${t(M.busy?'saving':'save')}</button><button type="button" class="btn" data-m="back">${t('cancel')}</button></div></form>`}
+
+function oList(){return head(t('orders'),`<button class="btn pri" data-m="o-new">${ic('plus')}${t('q_order')}</button>`)+
+ `<div class="card"><div class="tb"><input id="q" data-f="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(M.q)}"><select id="fstatus" data-f="status" aria-label="${t('c_status')}">${opts(STAT,M.status,'all_status')}</select><select id="fcat" data-f="cat" aria-label="${t('f_category')}">${opts(CATS,M.cat,'all_cat')}</select><select id="sort" data-f="sort" aria-label="${t('sort')}">${so([['created_at:desc','sort_new'],['created_at:asc','sort_old'],['expected_date:asc','sort_due']])}</select></div>${tbl(M.list,(M.q||M.status||M.cat)?'no_results':'no_ord_list',oRows)}</div>`}
+function oDetail(){const o=M.data&&M.data.order;if(!o)return M.err?errCard(M.err):loadingP();
+ const imgs=M.data.images||[],c=o.customers||{},cx=o.status==='cancelled',ci=STEPS.indexOf(o.status);
+ const ml=(o.measurements||[]).map(x=>`<div><dt>${esc(KNOWN.includes(x.label)?t('m_'+x.label):x.label)}</dt><dd>${x.value} ${esc(o.measure_unit)}</dd></div>`).join('');
+ return `<div class="hd"><div>${back(t('orders'))}<h1>${esc(o.order_number)} ${badge(o.status)}</h1></div><div class="qb"><button class="btn" data-m="o-edit">${t('edit')}</button><button class="btn dng" data-m="o-del">${t('delete')}</button></div></div>
+ <div class="card"><h3>${t('progress_title')}</h3><ol class="steps${cx?' x':''}">${STEPS.map((s,i)=>`<li class="${!cx&&i<ci?'done':''}${!cx&&i===ci?' cur':''}"><span>${i+1}</span>${t(s)}</li>`).join('')}</ol>
+  <div class="su"><select id="st2" data-f="s2" aria-label="${t('c_status')}">${opts(STAT,M.s2)}</select><button class="btn pri" data-m="status" ${M.busy||M.s2===o.status?'disabled':''}>${t('update_status')}</button></div></div>
+ <div class="card"><dl class="dl"><div><dt>${t('c_customer')}</dt><dd><button class="lnk" data-m="c-view" data-id="${c.id}">${esc(c.full_name||'—')}</button> ${esc(c.phone||'')}</dd></div><div><dt>${t('f_category')}</dt><dd>${t(o.category)}</dd></div>${dr('f_product',o.product_name)}<div><dt>${t('f_odate')}</dt><dd>${fd(o.order_date)}</dd></div><div><dt>${t('f_edate')}</dt><dd>${fd(o.expected_date)}</dd></div>${dr('f_desc',o.description)}${dr('f_materials',o.materials)}${dr('f_colors',o.colors)}${dr('f_instr',o.instructions)}</dl></div>
+ ${ml?`<div class="card"><h3>${t('f_measure')}</h3><dl class="dl">${ml}</dl></div>`:''}
+ <div class="card"><h3>${t('images')}</h3>${imgs.length?`<div class="ig">${imgs.map(i=>`<figure><button class="imgb" data-m="light" data-id="${i.id}"><img src="/api/images/${i.id}/file" alt="${esc(i.file_name)}" loading="lazy"></button></figure>`).join('')}</div>`:`<p class="mut">${t('no_images')}</p>`}</div>`}
+function oForm(){const f=M.form,edit=!!M.id;if(edit&&M.loading&&!M.data)return loadingP();
+ const keep=((M.data&&M.data.images)||[]).filter(i=>!M.del.includes(i.id));
+ return `<div class="hd"><div><button class="lnk" data-m="back">← ${t(edit?'cancel':'orders')}</button><h1>${t(edit?'edit_order':'q_order')}</h1></div></div>
+ <form class="mf card" novalidate>${M.err?errCard(M.err):''}<div class="fg">
+ <label>${t('c_customer')}<select id="f_customer_id" data-f="customer_id"><option value="">${t('choose_customer')}</option>${M.custs.map(c=>`<option value="${c.id}"${f.customer_id===c.id?' selected':''}>${esc(c.full_name)} — ${esc(c.phone)}</option>`).join('')}</select>${fe('customer_id')}</label>
+ <label>${t('f_category')}<select id="f_category" data-f="category">${opts(CATS,f.category)}</select>${fe('category')}</label>
+ ${inp('product_name','f_product',{max:120,ph:t(f.category)})}<span></span>
+ ${inp('order_date','f_odate',{type:'date'})}${inp('expected_date','f_edate',{type:'date'})}</div>
+ ${ta('description','f_desc',2000)}
+ <fieldset class="ms"><legend>${t('f_measure')}</legend><div class="mu"><label>${t('f_unit')}<select id="f_measure_unit" data-f="measure_unit">${['cm','m','in'].map(u=>`<option value="${u}"${f.measure_unit===u?' selected':''}>${u}</option>`).join('')}</select></label></div>
+ ${f.m.map((r,i)=>`<div class="mr"><input id="ml${i}" data-ml="${i}" aria-label="${t('m_label')}" value="${esc(r.custom?r.label:t('m_'+r.label))}"><input id="mv${i}" data-mv="${i}" inputmode="decimal" aria-label="${t('m_value')}" placeholder="${t('m_value')} (${esc(f.measure_unit)})" value="${esc(r.value)}"><button type="button" class="icb" data-m="delrow" data-i="${i}" aria-label="${t('remove')}">×</button></div>`).join('')}
+ <button type="button" class="btn sm" data-m="addrow">${ic('plus')}${t('add_measure')}</button>${fe('measurements')}</fieldset>
+ <div class="fg">${inp('materials','f_materials',{max:300})}${inp('colors','f_colors',{max:300})}</div>${ta('instructions','f_instr',2000)}
+ <h3>${t('images')}</h3><p class="mut sm">${t('img_hint')}</p>
+ <div class="ig">${keep.map(i=>`<figure><img src="/api/images/${i.id}/file" alt="" loading="lazy"><button type="button" class="x" data-m="rmimg" data-id="${i.id}" aria-label="${t('remove')}">×</button></figure>`).join('')}${M.files.map((p,i)=>`<figure><img src="${p.url}" alt=""><span class="nb">${t('img_new')}</span><button type="button" class="x" data-m="rmfile" data-i="${i}" aria-label="${t('remove')}">×</button></figure>`).join('')}</div>
+ <label class="btn up" style="width:fit-content">${ic('plus')}${t('add_images')}<input id="imgs" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+ <div class="qb" style="margin-top:16px"><button class="btn pri" ${M.busy?'disabled':''}>${t(M.busy?'saving':'save')}</button><button type="button" class="btn" data-m="back">${t('cancel')}</button></div></form>`}
+const modal=()=>M.confirm?`<div class="mo" role="dialog" aria-modal="true"><div class="md"><p>${esc(t(M.confirm.kind==='c'?'confirm_del_c':'confirm_del_o',{name:M.confirm.name}))}</p><div class="qb"><button class="btn" data-m="no">${t('cancel')}</button><button class="btn dng" data-m="yes" ${M.busy?'disabled':''}>${t('delete_yes')}</button></div></div></div>`:'';
+const lightbox=()=>M.light?`<div class="mo lb" data-m="unlight"><img src="/api/images/${M.light}/file" alt=""><button class="btn" data-m="unlight">${t('close')}</button></div>`:'';
+function view(r){if(M.route!==r)return loadingP();
+ const h=r==='customers'?(M.v==='list'?cList():M.v==='detail'?cDetail():cForm()):(M.v==='list'?oList():M.v==='detail'?oDetail():oForm());
+ return h+modal()+lightbox()+toastHtml()}
+
+/* ---- dashboard (real data only) ---- */
+function dashView(){const d=D.d,hd=`<div class="hd"><div><h1>${t('welcome')}, ${esc(st.user)}</h1><p class="mut">${t('subtitle')}</p></div></div>`;
+ if(D.err)return hd+errCard(D.err);if(!d)return hd+loadingP();
+ const card=(k,v,i,sub)=>`<div class="card stat"><span class="ico">${ic(i)}</span><div><div class="mut sm">${t(k)}</div><div class="num">${v}</div>${sub?`<div class="mut sm">${sub}</div>`:''}</div></div>`;
+ return hd+`<div class="stats">${card('s_customers',d.customers,'users')}${card('s_orders',d.orders,'box')}${card('s_progress',d.by.in_progress,'clock')}${card('s_done',d.by.completed,'check')}${card('s_revenue','—','dollar',t('rev_phase3'))}${card('s_received','—','card',t('rev_phase3'))}${card('s_due','—','alert',t('rev_phase3'))}</div>
+ <div class="qa card"><b>${t('quick')}</b><div class="qb"><button class="btn" data-m="o-new">${ic('plus')}${t('q_order')}</button><button class="btn" data-m="c-new">${ic('plus')}${t('q_customer')}</button><button class="btn" data-go="payments">${ic('plus')}${t('q_payment')}</button><button class="btn" data-go="contracts">${ic('plus')}${t('q_contract')}</button></div></div>
+ <div class="g2"><div class="card"><h3>${t('by_status')}</h3>${STAT.map(s=>`<div class="bar-r"><span>${t(s)}</span><div class="bt"><i class="${s}" style="width:${d.orders?Math.round(d.by[s]/d.orders*100):0}%"></i></div><b>${d.by[s]}</b></div>`).join('')}</div>
+ <div class="card"><h3>${t('recent_customers')}</h3>${d.recent_customers.length?`<ul class="act">${d.recent_customers.map(c=>`<li><span class="ico sm">${ic('users')}</span><div><button class="lnk" data-m="c-view" data-id="${c.id}">${esc(c.full_name)}</button><div class="mut sm">${esc(c.phone)} · ${fd(c.created_at)}</div></div></li>`).join('')}</ul>`:`<p class="mut">${t('no_customers')}</p>`}</div></div>
+ <div class="card"><h3>${t('recent')}</h3>${d.recent_orders.length?oRows(d.recent_orders):`<p class="mut">${t('no_ord_list')}</p>`}</div>`+toastHtml()}
+const noteCount=()=>(D.d&&D.d.overdue_count)||0;
+const notesHtml=()=>`<b>${t('notifications')}</b>`+(D.d&&D.d.overdue.length?D.d.overdue.map(o=>`<div class="nt">${ic('alert')}<button class="lnk" data-m="o-view" data-id="${o.id}">${esc(t('note_overdue2',{ref:o.order_number}))}</button></div>`).join(''):`<p class="mut sm">${t('no_notes')}</p>`);
+
+})();
+</script></body></html>
