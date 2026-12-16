@@ -8,8 +8,8 @@
 (() => {
 'use strict';
 
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+const SUPABASE_URL = 'https://eovwxriofqpwjzgzhvxj.supabase.co/rest/v1/';
+const SUPABASE_ANON_KEY = 'sb_publishable_nJf_uCel_LpkjemO1f0jgw_gD_yEW0l';
 const CONFIGURED = !/YOUR-/.test(SUPABASE_URL + SUPABASE_ANON_KEY);
 
 /* ---------- state ---------- */
