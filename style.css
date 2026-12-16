@@ -1,19 +1,69 @@
 /* =====================================================================
    Furniture Business Management - style.css
    ===================================================================== */
+
 :root{
-  --bg:#f5f2ee; --surface:#ffffff; --surface2:#faf8f5; --text:#2a2118; --muted:#7a6d60; --border:#e6dfd6;
-  --brand:#8a5a2b; --brand-d:#6d441d; --brand-soft:#f3e8da; --ok:#2e7d4f; --ok-soft:#e3f3e9; --warn:#b26a00; --warn-soft:#fdf0d9;
-  --err:#c0392b; --err-soft:#fbe5e2; --info:#2b6cb0; --info-soft:#e4eefa; --violet:#6b4fb3; --violet-soft:#ece7f8; --teal:#1b8a8a; --teal-soft:#dff3f3;
-  --shadow:0 1px 2px rgba(60,40,20,.06),0 4px 14px rgba(60,40,20,.06); --radius:12px; --side:252px;
-  --s1:#8a5a2b; --s2:#2b6cb0;
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --surface2:#f1f6fc;
+  --text:#111827;
+  --muted:#64748b;
+  --border:#dce5f0;
+
+  --brand:#124b91;
+  --brand-d:#0b3972;
+  --brand-soft:#e4f1ff;
+
+  --ok:#2e7d4f;
+  --ok-soft:#e3f3e9;
+  --warn:#b26a00;
+  --warn-soft:#fdf0d9;
+  --err:#c0392b;
+  --err-soft:#fbe5e2;
+  --info:#2b6cb0;
+  --info-soft:#e4eefa;
+  --violet:#6b4fb3;
+  --violet-soft:#ece7f8;
+  --teal:#1b8a8a;
+  --teal-soft:#dff3f3;
+
+  --shadow:0 2px 5px rgba(15,45,80,.05),0 8px 22px rgba(15,45,80,.07);
+  --radius:12px;
+  --side:252px;
+  --s1:#124b91;
+  --s2:#d6a431;
+
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
 }
+
 [data-theme=dark]{
-  --bg:#17130f; --surface:#211b15; --surface2:#2a231b; --text:#f1e9df; --muted:#a99a8a; --border:#3a3027;
-  --brand:#d49a5c; --brand-d:#e8b27a; --brand-soft:#3a2c1d; --ok:#5bc489; --ok-soft:#173326; --warn:#f0b04f; --warn-soft:#3a2b10;
-  --err:#ff7f6f; --err-soft:#3d1c18; --info:#79b2f0; --info-soft:#17283d; --violet:#b3a0ee; --violet-soft:#2b2340; --teal:#5ccfcf; --teal-soft:#16393a;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35); --s1:#d49a5c; --s2:#79b2f0;
+  --bg:#07172d;
+  --surface:#0b203b;
+  --surface2:#102a49;
+  --text:#f4f7fc;
+  --muted:#a9bbd0;
+  --border:#1e3a5b;
+
+  --brand:#e5b43b;
+  --brand-d:#f3c957;
+  --brand-soft:#3a301b;
+
+  --ok:#5bc489;
+  --ok-soft:#173326;
+  --warn:#f0b04f;
+  --warn-soft:#3a2b10;
+  --err:#ff7f6f;
+  --err-soft:#3d1c18;
+  --info:#79b2f0;
+  --info-soft:#17283d;
+  --violet:#b3a0ee;
+  --violet-soft:#2b2340;
+  --teal:#5ccfcf;
+  --teal-soft:#16393a;
+
+  --shadow:0 2px 6px rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.22);
+  --s1:#e5b43b;
+  --s2:#5da8f0;
 }
 *{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
