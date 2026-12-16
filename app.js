@@ -8,10 +8,20 @@
 (() => {
 'use strict';
 
-const SUPABASE_URL = 'https://eovwxriofqpwjzgzhvxj.supabase.co/rest/v1/';
-const SUPABASE_ANON_KEY = 'sb_publishable_nJf_uCel_LpkjemO1f0jgw_gD_yEW0l';
-const CONFIGURED = !/YOUR-/.test(SUPABASE_URL + SUPABASE_ANON_KEY);
 
+const SUPABASE_URL = 'https://eovwxriofqpwjzgzhvxj.supabase.co';
+
+const SUPABASE_ANON_KEY = 'sb_publishable_nJf_uCel_LpkjemO1f0jgw_gD_yEW0l';
+
+const CONFIGURED = true;
+
+const { createClient } = supabase;
+
+const db = createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+   
 /* ---------- state ---------- */
 const S = {
   lang: localStorage.getItem('fs_lang') || '',
