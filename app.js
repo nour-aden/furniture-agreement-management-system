@@ -1049,7 +1049,7 @@ async function openAgreementDoc(id, type) {
   if (!r || r === true) return;
   const paid = r.pays.reduce((s, p) => s + Number(p.amount), 0);
   if (type === 'invoice') showDoc(t('invoice') + ' — ' + r.a.agreement_no, c => docInvoice(r.a, r.items, r.pays, c), 'Invoice-' + r.a.agreement_no + '.pdf');
-  else showDoc(t('agreement_doc') + ' — ' + r.a.agreement_no, c => docAgreement(r.a, r.items, paid, r.qr, c), 'Agreement-' + r.a.agreement_no + '.pdf');
+  else showDoc(t('agreement_doc') + ' — ' + r.a.agreement_no, c => docAgreement(r.a, r.items, paid, r.qr, c, r.pays), 'Agreement-' + r.a.agreement_no + '.pdf');
 }
 async function openReceipt(pid) {
   let fin = await loadFin(); let p = fin.pay.find(x => x.id === pid);
@@ -1324,14 +1324,6 @@ function d2Sign(color, qr, bal) {
 }
 const d2Paid = (color, ok) => `<div class="d2-paid ${ok ? '' : 'part'}">${ok ? d2i('ok', '#0F9D58') : ''}<span>${esc(t(ok ? 'payment_completed' : 'partial_payment'))}</span></div>`;
 const d2Terms = txt => txt ? `<div class="d2-terms"><div class="d2-pill">${esc(t('terms'))}</div><div class="pre">${esc(txt)}</div></div>` : '<div></div>';
-function docAgreement(a, items, paid, qr, color = docColor()) {
-  const c = a.customers, bal = r2(a.total - paid);
-  const inner = `<div class="d2-cols">${docCustBox2('customer', c)}${d2Box(t('agreement_details'), [['agreement_no', '<b>' + esc(a.agreement_no) + '</b>'], ['agreement_date', fmtDate(a.agreement_date)], ['status', esc(t('st_' + a.status))], ['expected_delivery', fmtDate(a.expected_delivery)]])}</div>` +
-    d2Items(items) + (a.notes ? `<div class="d2-note"><b>${esc(t('additional_notes'))}:</b> ${esc(a.notes)}</div>` : '') +
-    `<div class="d2-mid">${d2Terms(a.terms || (S.settings && S.settings.terms) || '')}${d2Tot([['subtotal', fmtMoney(a.subtotal)], ['discount', '− ' + fmtMoney(a.discount)], ['total', fmtMoney(a.total), 'grand'], ['paid', fmtMoney(paid)], ['remaining_balance', fmtMoney(bal), 'bal']])}</div>` +
-    (bal <= 0.005 && a.total > 0 ? d2Paid(color, true) : '') + d2Sign(color, qr);
-  return d2Frame(inner, t('agreement_doc'), color);
-}
 function docInvoice(a, items, pays, color = docColor()) {
   const paid = pays.reduce((s, p) => s + Number(p.amount), 0), c = a.customers, no = 'INV-' + a.agreement_no.replace(/^AGR-/, ''), bal = r2(a.total - paid);
   const hist = pays.length ? `<div class="d2-pill hp">${esc(t('payment_history'))}</div><table class="d2-tbl sm"><thead><tr><th>${esc(t('receipt_no'))}</th><th>${esc(t('date'))}</th><th>${esc(t('payment_method'))}</th><th class="r">${esc(t('amount'))}</th></tr></thead><tbody>${
@@ -1365,6 +1357,54 @@ function showDoc(title, build, filename, extra = '') {
   bindActs(m.el, { print: () => printHTML(html), pdf: () => savePDF($('.doc', m.el), filename),
     defc: async () => { if (await act(async () => { await Q(sb.from('settings').update({ invoice_color: color }).eq('id', 1)); }, 'saved')) { S.settings.invoice_color = color; S.docColor = ''; } } });
   return m;
+}
+
+/* =====================================================================
+   PREMIUM PRINTABLE AGREEMENT  (navy + gold + wood). Same data as the QR page.
+   ===================================================================== */
+function bizInfo() {
+  const s = S.settings || {};
+  return { name: s.business_name || BRAND_DEFAULT.name, logo: s.logo_url ? esc(s.logo_url) : DOC_LOGO, ext: !!s.logo_url,
+    phones: s.phone ? String(s.phone).split(/[\/,;]+/).map(x => x.trim()).filter(Boolean) : BRAND_DEFAULT.phones,
+    email: s.email || BRAND_DEFAULT.email, addr: s.address || BRAND_DEFAULT.address, sig: s.signature_name || '', sigT: s.signature_title || '' };
+}
+function termLines(txt) { return String(txt || '').split(/\r?\n/).map(x => x.replace(/^\s*(\d+|[a-z])[\.\)]\s*/i, '').trim()).filter(Boolean); }
+function payStatusKey(total, paid) { return total > 0 && total - paid <= 0.005 ? 'payment_completed' : paid > 0.005 ? 'partial_payment' : 'pay_unpaid'; }
+function paRows(rows) { return rows.filter(r => r[1] !== '' && r[1] != null).map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${v}</dd></div>`).join(''); }
+function custRows(c) {
+  const d = c.details || {};
+  const ex = [['tin', d.tin], ['reg_no', d.reg_no], ['gov_reg_no', d.gov_reg_no], ['po_number', d.po_number], ['contract_ref', d.contract_ref], ['procurement_ref', d.procurement_ref], ['email', d.email],
+    ['cp_name', d.cp_name], ['cp_phone', d.cp_phone], ['auth_rep', d.auth_rep], ['auth_officer', d.auth_officer]].filter(x => x[1]);
+  return [['name', '<b>' + esc(c.full_name) + '</b>'], ['phone', esc(c.phone)], ['address', esc(c.address || '')], ...ex.map(([k, v]) => [k, esc(v)])];
+}
+function docAgreement(a, items, paid, qr, color = docColor(), pays = []) {
+  const c = a.customers || {}, bz = bizInfo(), bal = r2(a.total - paid), ty = ctypeOf(c);
+  const nv = color, nv2 = mixHex(color, '#000000', .4), cream = '#fbf7ef', stKey = payStatusKey(Number(a.total), paid);
+  const terms = termLines(a.terms || (S.settings && S.settings.terms) || '');
+  const head = `<div class="pa-top"><div class="pa-plate"><img src="${bz.logo}" ${bz.ext ? 'crossorigin="anonymous"' : ''} alt=""></div>
+      <div class="pa-biz"><div class="pa-bname">${esc(bz.name)}</div><div class="pa-tag">${esc(t('agreement_tag'))}</div>
+      <div class="pa-ct">${bz.phones.map(p => `<span>${d2i('phone', '#E3C06B')}${esc(p)}</span>`).join('')}<span>${d2i('mail', '#E3C06B')}${esc(bz.email)}</span><span>${d2i('pin', '#E3C06B')}${esc(bz.addr)}</span></div></div></div>
+    <div class="pa-gold"></div><div class="pa-wood"></div>`;
+  const title = `<div class="pa-title"><div class="pa-orn"><i></i><b>◆</b><i></i></div><h1>${esc(t('agreement_title'))}</h1>
+    <div class="pa-meta"><div><span>${esc(t('agreement_no'))}</span><b>${esc(a.agreement_no)}</b></div><div><span>${esc(t('agreement_date'))}</span><b>${fmtDate(a.agreement_date)}</b></div>
+    <div><span>${esc(t('status'))}</span><b>${esc(t('st_' + a.status))}</b></div><div><span>${esc(t('expected_delivery'))}</span><b>${fmtDate(a.expected_delivery)}</b></div></div></div>`;
+  const parties = `<div class="pa-cols"><div class="pa-card"><div class="pa-h">${esc(t('seller'))}</div><dl>${paRows([['name', '<b>' + esc(bz.name) + '</b>'], ['phone', bz.phones.map(esc).join(' / ')], ['email', esc(bz.email)], ['address', esc(bz.addr)]])}</dl></div>
+    <div class="pa-card"><div class="pa-h">${esc(t('buyer'))}${ty !== 'individual' ? ' — ' + esc(t('ct_' + ty)) : ''}</div><dl>${paRows(custRows(c))}</dl></div></div>`;
+  const tbl = `<div class="pa-sec">${esc(t('furniture_items'))}</div><table class="pa-tbl"><thead><tr><th class="c">#</th><th>${esc(t('product_description'))}</th><th class="c">${esc(t('quantity'))}</th><th class="r">${esc(t('unit_price'))}</th><th class="r">${esc(t('item_total'))}</th></tr></thead><tbody>${
+    items.map((i, n) => { const sp = [i.measurements, i.material, i.color].filter(Boolean).map(esc).join(' · '); return `<tr><td class="c">${n + 1}</td><td><b>${esc(i.description)}</b>${sp ? `<div class="pa-sp">${sp}</div>` : ''}</td><td class="c">${Number(i.quantity)}</td><td class="r">${fmtMoney(i.unit_price)}</td><td class="r">${fmtMoney(i.line_total)}</td></tr>`; }).join('')}</tbody></table>`;
+  const payTbl = pays.length ? `<table class="pa-tbl sm"><thead><tr><th>${esc(t('date'))}</th><th>${esc(t('receipt_no'))}</th><th>${esc(t('payment_method'))}</th><th class="r">${esc(t('amount'))}</th></tr></thead><tbody>${
+    pays.map(p => `<tr><td>${fmtDate(p.paid_on)}</td><td>${esc(p.receipt_no)}</td><td>${esc(methodLabel(p.method))}</td><td class="r">${fmtMoney(p.amount)}</td></tr>`).join('')}</tbody></table>` : `<p class="pa-none">${esc(t('no_payments_yet'))}</p>`;
+  const fin = `<div class="pa-fin"><div><div class="pa-sec">${esc(t('payments_received'))}</div>${payTbl}</div>
+    <div><div class="pa-sec">${esc(t('summary'))}</div><table class="pa-tot"><tr><th>${esc(t('subtotal'))}</th><td>${fmtMoney(a.subtotal)}</td></tr><tr><th>${esc(t('discount'))}</th><td>− ${fmtMoney(a.discount)}</td></tr>
+      <tr class="g"><th>${esc(t('total'))}</th><td>${fmtMoney(a.total)}</td></tr><tr><th>${esc(t('paid'))}</th><td>${fmtMoney(paid)}</td></tr><tr class="b"><th>${esc(t('remaining_balance'))}</th><td>${fmtMoney(bal)}</td></tr></table>
+      <div class="pa-pay ${stKey}">${esc(t(stKey))}</div></div></div>`;
+  const tc = terms.length ? `<div class="pa-sec">${esc(t('terms'))}</div><ol class="pa-terms">${terms.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '';
+  const note = a.notes ? `<div class="pa-note"><b>${esc(t('additional_notes'))}:</b> ${esc(a.notes)}</div>` : '';
+  const sign = `<p class="pa-accept">${esc(t('acceptance_text'))}</p><div class="pa-sig"><div class="pa-sg"><div class="pa-line"></div><b>${esc(t('customer_signature'))}</b><small>${esc(c.full_name || '')}</small><small>${esc(t('date'))}: ____ / ____ / ________</small></div>
+    <div class="pa-mid"><img class="pa-stamp" src="${tintStamp(nv)}" alt="">${qr ? `<div class="pa-qr"><img src="${qr}" alt="QR"><small>${esc(t('scan_to_verify'))}</small></div>` : ''}</div>
+    <div class="pa-sg"><div class="pa-line"></div><b>${esc(t('company_signature'))}</b><small>${esc(bz.sig || bz.name)}</small>${bz.sigT ? `<small>${esc(bz.sigT)}</small>` : ''}<small>${esc(t('date'))}: ____ / ____ / ________</small></div></div>`;
+  const foot = `<div class="pa-foot"><div class="pa-gold"></div><div class="pa-fb"><b>${esc(bz.name)}</b><span>${esc(bz.addr)}</span><span>${bz.phones.map(esc).join(' · ')} · ${esc(bz.email)}</span><i>${esc(t('thank_you_choose', bz.name))}</i></div></div>`;
+  return `<div class="doc pa" style="--nv:${nv};--nv2:${nv2};--cream:${cream}">${head}<div class="pa-body">${title}${parties}${tbl}${fin}${note}${tc}${sign}</div>${foot}</div>`;
 }
 
 /* =====================================================================
@@ -1967,6 +2007,11 @@ const I = { en: {}, so: {} };
  ['payment_completed','Payment Completed','Lacagta waa la dhammeeyay'],['partial_payment','Partial Payment','Lacag qayb ah'],['agreement_details','Agreement Details','Faahfaahinta Heshiiska'],
  ['invoice_details','Invoice Details','Faahfaahinta Invoice-ka'],['receipt_details','Receipt Details','Faahfaahinta Rasiidka'],['doc_color','Document colour','Midabka waraaqda'],
  ['custom_color','Custom colour','Midab kale'],['set_default','Set as default','Ka dhig midabka caadiga ah'],['name','Name','Magac'],
+ ['seller','Seller (Company)','Iibiyaha (Shirkadda)'],['buyer','Buyer (Customer)','Iibsadaha (Macmiilka)'],['agreement_title','Furniture Sales Agreement','Heshiiska Iibka Alaabta'],['agreement_tag','Furniture Manufacturing & Sales','Soo-saarka & Iibka Alaabta'],
+ ['payments_received','Payments received','Lacagaha la helay'],['no_payments_yet','No payments recorded yet.','Weli lacag lama diiwaan gelin.'],['pay_unpaid','Unpaid','Lama bixin'],
+ ['acceptance_text','By signing below, both parties confirm that they have read, understood and agreed to the details and terms of this agreement.','Saxiixa hoose waxay xaqiijinayaan labada dhinac inay akhriyeen, fahmeen oo aqbaleen faahfaahinta iyo shuruudaha heshiiskan.'],
+ ['work_progress','Work progress','Horumarka shaqada'],['digital_copy','Digital copy of the official agreement','Nuqulka dijitaalka ah ee heshiiska rasmiga ah'],['tasks_done_of','{0} of {1} production tasks done','{0} ka mid ah {1} hawlood waa dhammaystiran'],
+ ['payment_status','Payment status','Xaaladda lacagta'],['payment_transactions','Payment transactions','Dhaqdhaqaaqa lacagaha'],['balance_after','Balance after','Haraaga kadib'],
 ].forEach(r => { if (r[0] && r[1] !== undefined && (r[1] !== '' || r[2] !== '')) { I.en[r[0]] = r[1]; I.so[r[0]] = r[2]; } });
 
 /* =====================================================================
@@ -1987,23 +2032,45 @@ async function renderPortal(token) {
   S.branding = { name: b.name, logo: b.logo, date_format: b.date_format, currency: b.currency }; S.settings = null;
   document.title = (b.name || '') + ' — ' + d.agreement_no;
   const steps = ['pending', 'approved', 'in_production', 'ready', 'delivered', 'completed'], idx = steps.indexOf(d.status), cancelled = d.status === 'cancelled';
-  const pct = d.total > 0 ? Math.min(100, Math.round(d.paid / d.total * 100)) : 0;
+  const total = Number(d.total) || 0, paid = Number(d.paid) || 0, bal = Number(d.balance) || 0;
+  const pct = total > 0 ? Math.min(100, Math.round(paid / total * 100)) : 0, wpct = cancelled ? 0 : Math.round(Math.max(idx, 0) / (steps.length - 1) * 100);
+  const stKey = payStatusKey(total, paid), cu = d.customer || { name: d.customer_name }, pr = d.progress || {};
+  const nv = /^#[0-9a-f]{6}$/i.test(b.color || '') && (b.color || '').toLowerCase() !== '#8a5a2b' ? b.color : '#0B2D5B';
+  const phones = b.phone ? String(b.phone).split(/[\/,;]+/).map(x => x.trim()).filter(Boolean) : [];
+  const terms = termLines(d.terms);
   const draw = () => {
-    app.innerHTML = `<div class="portal" style="--accent:${esc(/^#[0-9a-f]{6}$/i.test(b.color || '') ? b.color : '#8a5a2b')}">
-     <header class="portal-top"><div class="portal-brand">${b.logo ? `<img src="${esc(b.logo)}" alt="">` : ''}<b>${esc(b.name || '')}</b></div>${langThemeSwitch()}</header>
-     <div class="portal-card"><div class="portal-h"><div><span class="muted sm">${esc(t('agreement_no'))}</span><h1>${esc(d.agreement_no)}</h1><p class="muted">${esc(t('agreement_date'))}: ${fmtDate(d.date)}</p></div>${badge('st', d.status)}</div>
-      <p>${esc(t('dear'))} <b>${esc(d.customer_name)}</b></p>
-      ${cancelled ? `<div class="alert err">${esc(t('st_cancelled'))}</div>` : `<ol class="stepper">${steps.map((s, i) => `<li class="${i < idx ? 'done' : i === idx ? 'now' : ''}"><i>${i < idx ? '✓' : i + 1}</i><span>${esc(t('st_' + s))}</span></li>`).join('')}</ol>`}
-      <div class="portal-grid"><div class="pk"><span>${esc(t('expected_delivery'))}</span><b>${fmtDate(d.expected_delivery)}</b></div>
-        <div class="pk"><span>${esc(t('delivery_status'))}</span><b>${d.delivery ? esc(t('ds_' + d.delivery.status)) + (d.delivery.date ? ' · ' + fmtDate(d.delivery.date) : '') : esc(t('ds_not_scheduled'))}</b></div></div></div>
-     <div class="portal-card"><h3>${esc(t('furniture_items'))}</h3>${(d.items || []).map(i => `<div class="p-item"><div><b>${esc(i.description)}</b><div class="muted sm">${[i.measurements, i.material, i.color].filter(Boolean).map(esc).join(' · ')}</div></div><div class="r">${Number(i.quantity)} × ${fmtMoney(i.unit_price)}<br><b>${fmtMoney(i.line_total)}</b></div></div>`).join('')}</div>
-     <div class="portal-card"><h3>${esc(t('payment_progress'))}</h3><div class="progress"><div style="width:${pct}%"></div></div><p class="muted sm">${pct}%</p>
-      <div class="sum-row"><span>${esc(t('total'))}</span><b>${fmtMoney(d.total)}</b></div><div class="sum-row"><span>${esc(t('paid'))}</span><b class="pos">${fmtMoney(d.paid)}</b></div>
-      <div class="sum-row big"><span>${esc(t('remaining_balance'))}</span><b class="${d.balance > 0.005 ? 'neg' : 'pos'}">${fmtMoney(d.balance)}</b></div>
-      ${(d.payments || []).length ? `<h4>${esc(t('receipts'))}</h4>${(d.payments || []).map(p => `<div class="p-item"><div><b>${esc(p.receipt_no)}</b><div class="muted sm">${fmtDate(p.date)} · ${esc(methodLabel(p.method))}</div></div><div class="r"><b>${fmtMoney(p.amount)}</b></div></div>`).join('')}` : ''}</div>
-     ${d.notes ? `<div class="portal-card"><h3>${esc(t('additional_notes'))}</h3><p class="pre">${esc(d.notes)}</p></div>` : ''}
-     <div class="portal-card"><h3>${esc(t('contact_us'))}</h3><p>${esc(b.address || '')}</p><div class="row-acts wrap">${b.phone ? `<a class="btn" href="tel:${esc(digits(b.phone))}">${ic('phone')}<span>${esc(b.phone)}</span></a>` : ''}${b.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(digits(b.whatsapp))}">WhatsApp</a>` : ''}${b.email ? `<a class="btn" href="mailto:${esc(b.email)}">${esc(b.email)}</a>` : ''}</div></div>
-     <p class="center muted sm">${esc(t('portal_readonly'))} <button class="link-btn" id="pRefresh">${esc(t('refresh'))}</button></p></div>`;
+    app.innerHTML = `<div class="pt" style="--nv:${esc(nv)};--nv2:${esc(mixHex(nv, '#000000', .4))}">
+     <div class="pt-bar"><span class="muted sm">${esc(t('digital_copy'))}</span>${langThemeSwitch()}</div>
+     <article class="pt-paper">
+      <header class="pt-top"><div class="pt-plate">${b.logo ? `<img src="${esc(b.logo)}" alt="">` : `<img src="${DOC_LOGO}" alt="">`}</div>
+        <div class="pt-biz"><div class="pt-bname">${esc(b.name || '')}</div><div class="pt-ct">${phones.map(p => `<a href="tel:${esc(digits(p))}">${esc(p)}</a>`).join('')}${b.email ? `<a href="mailto:${esc(b.email)}">${esc(b.email)}</a>` : ''}${b.address ? `<span>${esc(b.address)}</span>` : ''}</div></div></header>
+      <div class="pa-gold"></div><div class="pa-wood"></div>
+      <div class="pt-body">
+       <div class="pt-title"><div class="pa-orn"><i></i><b>◆</b><i></i></div><h1>${esc(t('agreement_title'))}</h1>
+        <div class="pt-meta"><div><span>${esc(t('agreement_no'))}</span><b>${esc(d.agreement_no)}</b></div><div><span>${esc(t('agreement_date'))}</span><b>${fmtDate(d.date)}</b></div>
+         <div><span>${esc(t('status'))}</span><b>${esc(t('st_' + d.status))}</b></div><div><span>${esc(t('expected_delivery'))}</span><b>${fmtDate(d.expected_delivery)}</b></div></div></div>
+       <section class="pt-card"><h3>${esc(t('buyer'))}</h3><dl class="pt-dl"><div><dt>${esc(t('name'))}</dt><dd><b>${esc(cu.name || d.customer_name)}</b></dd></div>
+         ${cu.phone ? `<div><dt>${esc(t('phone'))}</dt><dd>${esc(cu.phone)}</dd></div>` : ''}${cu.address ? `<div><dt>${esc(t('address'))}</dt><dd>${esc(cu.address)}</dd></div>` : ''}</dl></section>
+       <section class="pt-card"><h3>${esc(t('work_progress'))}</h3>
+        ${cancelled ? `<div class="alert err">${esc(t('st_cancelled'))}</div>` : `<ol class="stepper">${steps.map((s, i) => `<li class="${i < idx ? 'done' : i === idx ? 'now' : ''}"><i>${i < idx ? '✓' : i + 1}</i><span>${esc(t('st_' + s))}</span></li>`).join('')}</ol>
+        <div class="progress"><div style="width:${wpct}%"></div></div><p class="muted sm">${wpct}%${pr.tasks_total ? ' · ' + esc(t('tasks_done_of', pr.tasks_done || 0, pr.tasks_total)) : ''}</p>`}
+        <div class="portal-grid"><div class="pk"><span>${esc(t('expected_delivery'))}</span><b>${fmtDate(d.expected_delivery)}</b></div>
+        <div class="pk"><span>${esc(t('delivery_status'))}</span><b>${d.delivery ? esc(t('ds_' + d.delivery.status)) + (d.delivery.date ? ' · ' + fmtDate(d.delivery.date) : '') : esc(t('ds_not_scheduled'))}</b></div></div></section>
+       <section class="pt-card"><h3>${esc(t('furniture_items'))}</h3><div class="pt-items"><div class="pt-ih"><span>${esc(t('product_description'))}</span><span>${esc(t('quantity'))}</span><span>${esc(t('unit_price'))}</span><span>${esc(t('item_total'))}</span></div>${
+         (d.items || []).map((i, n) => `<div class="pt-it"><div class="pt-d"><b>${n + 1}. ${esc(i.description)}</b><div class="muted sm">${[i.measurements, i.material, i.color].filter(Boolean).map(esc).join(' · ')}</div></div>
+          <div data-l="${esc(t('quantity'))}">${Number(i.quantity)}</div><div data-l="${esc(t('unit_price'))}">${fmtMoney(i.unit_price)}</div><div data-l="${esc(t('item_total'))}"><b>${fmtMoney(i.line_total)}</b></div></div>`).join('')}</div></section>
+       <section class="pt-card"><h3>${esc(t('summary'))}</h3>
+        <div class="sum-row"><span>${esc(t('subtotal'))}</span><b>${fmtMoney(d.subtotal)}</b></div>${Number(d.discount) > 0 ? `<div class="sum-row"><span>${esc(t('discount'))}</span><b>− ${fmtMoney(d.discount)}</b></div>` : ''}
+        <div class="sum-row pt-grand"><span>${esc(t('total'))}</span><b>${fmtMoney(total)}</b></div><div class="sum-row"><span>${esc(t('paid'))}</span><b class="pos">${fmtMoney(paid)}</b></div>
+        <div class="sum-row big"><span>${esc(t('remaining_balance'))}</span><b class="${bal > 0.005 ? 'neg' : 'pos'}">${fmtMoney(bal)}</b></div>
+        <div class="progress"><div style="width:${pct}%"></div></div><p class="muted sm">${pct}%</p><div class="pa-pay ${stKey}">${esc(t(stKey))}</div></section>
+       <section class="pt-card"><h3>${esc(t('payment_transactions'))}</h3>${(d.payments || []).length ? (d.payments || []).map(p => `<div class="p-item"><div><b>${esc(p.receipt_no)}</b><div class="muted sm">${fmtDate(p.date)} · ${esc(methodLabel(p.method))}${p.remaining != null ? ' · ' + esc(t('balance_after')) + ' ' + fmtMoney(p.remaining) : ''}</div></div><div class="r"><b>${fmtMoney(p.amount)}</b></div></div>`).join('') : `<p class="muted">${esc(t('no_payments_yet'))}</p>`}
+        ${(d.payments || []).length ? `<div class="sum-row"><span>${esc(t('paid'))}</span><b class="pos">${fmtMoney(paid)}</b></div>` : ''}</section>
+       ${terms.length ? `<section class="pt-card"><details open><summary><h3>${esc(t('terms'))}</h3></summary><ol class="pa-terms">${terms.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details></section>` : ''}
+       ${d.notes ? `<section class="pt-card"><h3>${esc(t('additional_notes'))}</h3><p class="pre">${esc(d.notes)}</p></section>` : ''}
+       <section class="pt-card pt-contact"><h3>${esc(t('contact_us'))}</h3><p>${esc(b.address || '')}</p><div class="row-acts wrap">${phones.map(p => `<a class="btn" href="tel:${esc(digits(p))}">${ic('phone')}<span>${esc(p)}</span></a>`).join('')}${b.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(digits(b.whatsapp))}">${ic('phone')}<span>WhatsApp</span></a>` : ''}</div></section>
+       <p class="center muted sm">${esc(t('portal_readonly'))} <button class="link-btn" id="pRefresh">${esc(t('refresh'))}</button></p>
+      </div><div class="pa-gold"></div><div class="pt-foot"><b>${esc(b.name || '')}</b></div></article></div>`;
     bindLangTheme(app, draw);
     $('#pRefresh').onclick = () => renderPortal(token);
   };
